@@ -8,157 +8,251 @@
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5402/5402751.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-      <!-- Open Graph / Social Media Embed Tags -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <meta property="og:title" content="Private Apps – Privacy‑first alternatives to big tech" />
   <meta property="og:description" content="A curated directory of private, secure apps: encrypted email, messengers, password managers, browsers, VPNs, OS alternatives, and more. Take back your data." />
   <meta property="og:image" content="https://resourcess.pages.dev/Assets/Tech/priv.png" />
   <meta property="og:url" content="https://resourcess.pages.dev/Pages/Tech%20stuff/privateapps" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Resources" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resources — Free tools & guides" />
-  <meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
-  <meta name="twitter:image" content="https://resourcess.pages.dev/Assets/Tech/priv.png" />
 
   <style>
-    /* Override centering from main.css to match useful-resources.html */
+    /* ─── Page Override ─────────────────────────────────────────────────── */
     .main-content {
       display: block !important;
       text-align: left !important;
       align-items: unset !important;
       justify-content: unset !important;
-      padding: 30px 40px 60px 40px !important;
-      max-width: 1300px;
-      margin: 0 auto;
-      width: 100%;
+      padding: 0 !important;
+      max-width: 100%;
+      margin: 0 !important;
+      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
     }
 
+    /* ─── Header Area (Left Aligned) ────────────────────────────────────── */
+    .page-header {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      padding: 40px 40px;
+    }
+    .header-inner {
+      max-width: 100%;
+      margin: 0;
+    }
     .back-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #888;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       margin-bottom: 24px;
+      transition: color 0.2s;
     }
-    .back-link a {
-      color: #000;
-      text-decoration: none;
-      font-weight: 500;
-      border: 1px solid #000;
-      padding: 6px 14px;
-      border-radius: 30px;
-      transition: 0.2s;
-    }
-    .back-link a:hover {
-      background: #000;
-      color: #fff;
-    }
-
-    /* Details styling with clean box design */
-    details {
-      background: #fff;
-      margin-bottom: 1.5rem;
-      border: 2px solid #000;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.05);
-      overflow: hidden;
-    }
-    summary {
-      font-weight: 700;
-      font-size: 1.3rem;
-      padding: 0.9rem 1.5rem;
-      background: #fafafc;
-      cursor: pointer;
-      list-style: none;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
-    }
-    summary::-webkit-details-marker { display: none; }
-
-    /* Custom arrows for details */
-    details summary::before {
-      content: "▶"; 
-      display: inline-block;
-      transition: transform 0.2s ease;
-      transform: rotate(0deg);
-      font-size: 0.85rem;
-      margin-right: 12px;
-    }
-    details[open] > summary::before {
-      transform: rotate(90deg);
-    }
-    details[open] summary {
-      border-bottom-color: #000;
-      background: #fff;
-    }
-
-    .details-content {
-      padding: 1.2rem 1.8rem;
-      background: #fff;
-    }
-
-    .details-content ol, .details-content ul {
-      padding-left: 20px;
-    }
-    .details-content li {
-      margin-bottom: 8px;
-    }
-
-    /* Standard link style overriding for body links */
-    .details-content a {
-      color: #000;
-      font-weight: 500;
-      text-decoration: underline;
-    }
-    .details-content a:hover {
-      text-decoration: none;
-      background: #000 !important;
-      color: #fff !important;
-    }
-
+    .back-link:hover { color: #000; }
     .page-title {
       font-size: 2.5rem;
       font-weight: 800;
-      margin-bottom: 8px;
-      color: #000;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
     }
-    .page-desc {
-      font-size: 1.1rem;
-      color: #555;
-      margin-bottom: 30px;
+    .page-subtitle {
+      color: #666;
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* ─── Navigation Bar (Left Aligned) ─────────────────────────────────── */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 40px;
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .nav-inner {
+      max-width: 100%;
+      margin: 0;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 16px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #111;
+      border-bottom-color: #111;
+    }
+
+    /* ─── Main Container (Left Aligned, Wide) ───────────────────────────── */
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 30px 40px 80px;
+    }
+
+    /* ─── Section Blocks ────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .section-title i { color: #888; font-size: 1.2rem; }
+
+    /* ─── Cards Grid ────────────────────────────────────────────────────── */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Static Cards */
+    .card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111;
+      background: #fafafa;
+      border-bottom: 1px solid #eaeaea;
+    }
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
+    }
+
+    /* ─── Link Lists ────────────────────────────────────────────────────── */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .link-row > a:first-child {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .link-row > a:first-child:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    .link-list > a {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .link-list > a:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* ─── Notes & Warnings ──────────────────────────────────────────────── */
+    .info-text {
+      color: #666;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      line-height: 1.4;
+      padding-left: 8px;
+      border-left: 2px solid #ccc;
+    }
+    .warning-text {
+      color: #d9534f;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      line-height: 1.4;
+      padding-left: 8px;
+      border-left: 2px solid #d9534f;
+    }
+
+    /* ─── Bottom Footer ─────────────────────────────────────────────────── */
+    .footer-note {
+      margin-top: 60px;
+      padding: 30px;
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .footer-note p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .footer-note p:last-child { margin-bottom: 0; }
+    .footer-note a {
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-note a:hover {
+      text-decoration: underline;
     }
 
     hr {
       border: none;
-      border-top: 2px solid #000;
-      margin: 20px 0;
+      height: 1px;
+      background: #eaeaea;
+      margin: 16px 0;
     }
 
-    /* Note and warning styling */
-    .warning-text {
-      color: #d9534f;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-    
-    .info-text {
-      color: #555;
-      font-size: 0.95rem;
-    }
+    .topnav { display: none; }
 
-    /* Bottom footer nav styling */
-    .bottomnav {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid #ddd;
-    }
-    .bottomnav p {
-      margin-bottom: 12px;
-    }
-
-    /* Fix top-left logo link layout breaks */
-    .logo a {
-      text-decoration: none !important;
-      color: inherit !important;
-      display: inline-block !important;
-      font-weight: inherit !important;
+    @media (max-width: 768px) {
+      .page-header, .nav-bar, .container { padding-left: 20px; padding-right: 20px; }
+      .page-title { font-size: 2rem; }
+      .game-grid { grid-template-columns: 1fr; }
+      .nav-inner { gap: 15px; }
+      .nav-link { font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -206,336 +300,386 @@
             </li>
           </ul>
         </li>
-<li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
+
+        <li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
 
         <li><a href="https://worship.pages.dev/" class="jesus"><i class="fa-solid fa-cross"></i> Jesus <i class="fa-solid fa-cross"></i></a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="main-content">
-    
-    <div class="back-link">
-      <a href="../../index.html">← Back to Resources</a>
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="back-link">← Back to Resources</a>
+      <h1 class="page-title">Private Apps</h1>
+      <p class="page-subtitle">Centralized directory of privacy-respecting tools and alternatives to Big Tech.</p>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="#communication" class="nav-link active">Communication</a>
+      <a href="#security" class="nav-link">Security & Privacy</a>
+      <a href="#os-devices" class="nav-link">Operating Systems</a>
+      <a href="#productivity" class="nav-link">Productivity</a>
+      <a href="#media-files" class="nav-link">Media & Files</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- COMMUNICATION                                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="communication"><i class="fas fa-comments"></i> Communication</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Encrypted Email</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://proton.me/mail" target="_blank">Proton Mail</a></div>
+            <div class="link-row"><a href="https://tuta.com/" target="_blank">Tuta</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Encrypted Messaging</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://simplex.chat/" target="_blank">SimpleX Chat</a></div>
+            <div class="link-row"><a href="https://signal.org/" target="_blank">Signal</a></div>
+            <div class="link-row"><a href="https://matrix.org/" target="_blank">Matrix Protocol</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">SMS & Calling (Mobile)</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Messages" target="_blank">Fossify Messages</a></div>
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Phone" target="_blank">Fossify Phone</a></div>
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Contacts" target="_blank">Fossify Contacts</a></div>
+            <div class="link-row"><a href="https://github.com/SimpleMobileTools/Simple-Contacts" target="_blank">Simple Contacts</a></div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <h1 class="page-title">Private Apps</h1>
-    <p class="page-desc">Centralized directory of privacy-respecting tools and alternatives.</p>
-    
-    <hr>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SECURITY & PRIVACY                                                 -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="security"><i class="fas fa-shield-alt"></i> Security & Privacy</h2>
+    <div class="game-grid">
 
-    <details closed>
-      <summary>Encrypted Email</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://proton.me/mail" target="_blank">Proton</a></li>
-          <li><a href="https://tuta.com/" target="_blank">Tuta</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Browsers</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://mullvad.net/en/browser" target="_blank">Mullvad Browser</a></div>
+            <div class="link-row"><a href="https://librewolf.net/" target="_blank">LibreWolf</a></div>
+            <div class="link-row"><a href="https://brave.com/" target="_blank">Brave</a></div>
+            <div class="link-row"><a href="https://www.torproject.org/" target="_blank">Tor</a></div>
+            <div class="link-row"><a href="https://github.com/ungoogled-software/ungoogled-chromium" target="_blank">Ungoogled Chromium</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Encrypted Messaging Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://simplex.chat/" target="_blank">SimpleX</a></li>
-          <li><a href="https://signal.org/" target="_blank">Signal</a></li>
-          <li><a href="https://matrix.org/" target="_blank">Matrix Protocol</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Search Engines</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://search.brave.com/" target="_blank">Brave Search</a></div>
+            <div class="link-row"><a href="https://searxng.org/" target="_blank">SearXNG</a></div>
+            <div class="link-row"><a href="https://startpage.com/" target="_blank">Startpage</a></div>
+            <div class="link-row"><a href="https://duckduckgo.com/" target="_blank">DuckDuckGo</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>SMS Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/FossifyOrg/Messages" target="_blank">Fossify Messages</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Password Managers</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://keepassxc.org/" target="_blank">KeePassXC</a></div>
+            <div class="link-row"><a href="https://github.com/Kunzisoft/KeePassDX" target="_blank">KeepassDX</a></div>
+            <div class="link-row"><a href="https://proton.me/pass" target="_blank">Proton Pass</a></div>
+            <div class="link-row"><a href="https://bitwarden.com/" target="_blank">Bitwarden</a></div>
+            <div class="link-row"><a href="https://github.com/Ariel-Snyder/OneKeePass" target="_blank">OneKeePass</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Password Manager</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://keepassxc.org/" target="_blank">KeePassXC</a> / <a href="https://github.com/Kunzisoft/KeePassDX" target="_blank">KeepassDX</a></li>
-          <li><a href="https://proton.me/pass" target="_blank">Proton Pass</a></li>
-          <li><a href="https://bitwarden.com/" target="_blank">Bitwarden</a></li>
-          <li><a href="https://github.com/Ariel-Snyder/OneKeePass" target="_blank">OneKeePass</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">2FA / Authenticators</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://github.com/beemdevelopment/Aegis" target="_blank">Aegis</a></div>
+            <div class="link-row"><a href="https://ente.io/auth/" target="_blank">Ente Auth</a></div>
+            <p class="info-text">Note: You can do TOTP in most password managers, but standalone apps are recommended.</p>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>TOTP / 2FA Authenticators</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/beemdevelopment/Aegis" target="_blank">Aegis</a></li>
-          <li><a href="https://ente.io/auth/" target="_blank">Ente Auth</a></li>
-        </ol>
-        <p class="info-text">Note: You can also do TOTP codes in most password managers like KeePass but I wouldn't recommend it.</p>
+      <div class="card">
+        <div class="card-header">VPNs</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://protonvpn.com/" target="_blank">Proton VPN</a></div>
+            <div class="link-row"><a href="https://mullvad.net/" target="_blank">Mullvad VPN</a></div>
+            <p class="warning-text">Warning: VPNs don't make you completely anonymous. Avoid free VPNs.</p>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Browsers</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://mullvad.net/en/browser" target="_blank">Mullvad</a></li>
-          <li><a href="https://librewolf.net/" target="_blank">Librewolf</a></li>
-          <li><a href="https://brave.com/" target="_blank">Brave</a></li>
-          <li><a href="https://www.mozilla.org/en-US/firefox/" target="_blank">Firefox</a></li>
-          <li><a href="https://github.com/ungoogled-software/ungoogled-chromium" target="_blank">Ungoogled Chromium</a></li>
-          <li><a href="https://www.torproject.org/" target="_blank">Tor</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">DNS</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank">Mullvad DNS</a></div>
+            <div class="link-row"><a href="https://quad9.net/service/" target="_blank">Quad9</a></div>
+            <div class="link-row"><a href="https://pi-hole.net/" target="_blank">Pi-Hole + Unbound</a></div>
+            <div class="link-row"><a href="https://adguard.com/" target="_blank">AdGuard DNS</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Search Engines</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://search.brave.com/" target="_blank">Brave Search</a></li>
-          <li><a href="https://searxng.org/" target="_blank">SearXNG</a></li>
-          <li><a href="https://startpage.com/" target="_blank">Startpage</a></li>
-          <li><a href="https://duckduckgo.com/" target="_blank">DuckDuckGo</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Browser Extensions</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a></div>
+            <div class="link-row"><a href="https://privacybadger.org/" target="_blank">Privacy Badger</a></div>
+            <div class="link-row"><a href="https://adguard.com/" target="_blank">AdGuard</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Browser Extensions</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://ublockorigin.com/" target="_blank">Ublock Origin</a></li>
-          <li><a href="https://privacybadger.org/" target="_blank">Privacy Badger</a></li>
-          <li><a href="https://adguard.com/" target="_blank">AdGuard</a></li>
-        </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- OPERATING SYSTEMS & DEVICES                                        -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="os-devices"><i class="fas fa-desktop"></i> Operating Systems & Devices</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Desktop OS</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://archlinux.org/" target="_blank">Arch Linux</a></div>
+            <div class="link-row"><a href="https://nixos.org/" target="_blank">NixOS</a></div>
+            <div class="link-row"><a href="https://www.debian.org/" target="_blank">Debian</a></div>
+            <div class="link-row"><a href="https://fedoraproject.org/" target="_blank">Fedora</a></div>
+            <div class="link-row"><a href="https://linuxmint.com/" target="_blank">Linux Mint (Beginner Friendly)</a></div>
+            <p class="info-text">Need help learning Linux? Reach out. Windows collects a lot of data compared to Linux.</p>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>OS Alternatives (Desktop)</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://archlinux.org/" target="_blank">Arch Linux</a></li>
-          <li><a href="https://nixos.org/" target="_blank">NixOS</a></li>
-          <li><a href="https://www.debian.org/" target="_blank">Debian</a></li>
-          <li><a href="https://fedoraproject.org/" target="_blank">Fedora</a></li>
-          <li><a href="https://linuxmint.com/" target="_blank">Linux Mint</a> (Good for beginners)</li>
-        </ol>
-        <p class="info-text">Note: If you guys would like help to learn Linux, don't be afraid to reach out. In all seriousness, Windows is not really customizable and collects a bunch of data compared to Linux.</p>
+      <div class="card">
+        <div class="card-header">Mobile OS</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://grapheneos.org/" target="_blank">GrapheneOS</a></div>
+            <div class="link-row"><a href="https://lineageos.org/" target="_blank">LineageOS</a></div>
+            <div class="link-row"><a href="https://calyxos.org/" target="_blank">CalyxOS</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>OS Alternatives (Mobile)</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://grapheneos.org/" target="_blank">GrapheneOS</a></li>
-          <li><a href="https://lineageos.org/" target="_blank">LineageOS</a></li>
-          <li><a href="https://calyxos.org/" target="_blank">CalyxOS</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">App Stores</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://f-droid.org/" target="_blank">F-Droid</a></div>
+            <div class="link-row"><a href="https://auroraoss.com/" target="_blank">Aurora Store</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>DNS</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls" target="_blank">Mullvad DNS</a></li>
-          <li><a href="https://quad9.net/service/" target="_blank">Quad9</a></li>
-          <li><a href="https://pi-hole.net/" target="_blank">Pi-Hole</a> + Unbound</li>
-          <li><a href="https://adguard.com/" target="_blank">AdGuard</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Mobile Launchers</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://play.google.com/store/apps/details?id=org.n277.lynxlauncher" target="_blank">Lynx Launcher</a></div>
+            <div class="link-row"><a href="https://github.com/8bitKitkat/Olauncher" target="_blank">Olauncher</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>VPNs</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://protonvpn.com/" target="_blank">Proton</a></li>
-          <li><a href="https://mullvad.net/" target="_blank">Mullvad</a></li>
-        </ol>
-        <p class="warning-text">Warning: VPNs don't make you just straight anonymous, so be careful with which you choose.</p>
+      <div class="card">
+        <div class="card-header">Mobile Keyboards</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://futo.org/keyboard/" target="_blank">FUTO Keyboard</a></div>
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Keyboard" target="_blank">Fossify Keyboard</a></div>
+            <div class="link-row"><a href="https://github.com/openboard-team/openboard" target="_blank">OpenBoard</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Private Notes Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li>
-            <a href="https://notesnook.com/" target="_blank">Notesnook</a>
-            <span class="warning-text">(Lost notes due to app crashing all the time on Android, so be cautious)</span>
-          </li>
-          <li><a href="https://standardnotes.com/" target="_blank">Standard Notes</a></li>
-          <li><a href="https://obsidian.md/" target="_blank">Obsidian Notes</a></li>
-        </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- PRODUCTIVITY                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="productivity"><i class="fas fa-briefcase"></i> Productivity</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Notes</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://standardnotes.com/" target="_blank">Standard Notes</a></div>
+            <div class="link-row"><a href="https://obsidian.md/" target="_blank">Obsidian</a></div>
+            <div class="link-row"><a href="https://notesnook.com/" target="_blank">Notesnook</a></div>
+            <p class="warning-text">Note: User reported Notesnook lost data due to app crashes on Android. Use caution.</p>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Calendars</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://tuta.com/calendar" target="_blank">Tuta Calendar</a></li>
-          <li><a href="https://proton.me/calendar" target="_blank">Proton Calendar</a></li>
-          <li><a href="https://github.com/FossifyOrg/Calendar" target="_blank">Fossify Calendar</a></li>
-          <li><a href="https://nextcloud.com/" target="_blank">NextCloud Calendar</a> / Fossify Calendar (DAVx⁵)</li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Calendars</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://tuta.com/calendar" target="_blank">Tuta Calendar</a></div>
+            <div class="link-row"><a href="https://proton.me/calendar" target="_blank">Proton Calendar</a></div>
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Calendar" target="_blank">Fossify Calendar</a></div>
+            <div class="link-row"><a href="https://nextcloud.com/" target="_blank">NextCloud Calendar</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Office Suite</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://www.openoffice.org/" target="_blank">OpenOffice</a></li>
-          <li><a href="https://www.libreoffice.org/" target="_blank">LibreOffice</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Cloud Storage</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://proton.me/drive" target="_blank">Proton Drive</a></div>
+            <div class="link-row"><a href="https://nextcloud.com/" target="_blank">NextCloud</a></div>
+            <div class="link-row"><a href="https://send.vis.ee/" target="_blank">Send (File Share)</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Cloud & Drive Host</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://proton.me/drive" target="_blank">Proton Drive</a></li>
-          <li><a href="https://send.vis.ee/" target="_blank">Send</a></li>
-          <li><a href="https://nextcloud.com/" target="_blank">NextCloud</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Office Suites (Offline)</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.libreoffice.org/" target="_blank">LibreOffice</a></div>
+            <div class="link-row"><a href="https://www.openoffice.org/" target="_blank">OpenOffice</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Cloud Document Suite</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://cryptpad.fr/drive/" target="_blank">CryptPad</a></li>
-          <li><a href="https://proton.me/blog/docs-proton-drive" target="_blank">Proton Docs</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Docs (Online)</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://cryptpad.fr/drive/" target="_blank">CryptPad</a></div>
+            <div class="link-row"><a href="https://proton.me/blog/docs-proton-drive" target="_blank">Proton Docs</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Photo Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/rijul/aves" target="_blank">Aves</a></li>
-          <li><a href="https://github.com/FossifyOrg/Gallery" target="_blank">Fossify Gallery</a></li>
-          <li><a href="https://ente.io/" target="_blank">Ente</a></li>
-        </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- MEDIA & FILES                                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="media-files"><i class="fas fa-photo-video"></i> Media & Files</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Photos & Galleries</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://ente.io/" target="_blank">Ente Photos</a></div>
+            <div class="link-row"><a href="https://github.com/rijul/aves" target="_blank">Aves Gallery</a></div>
+            <div class="link-row"><a href="https://github.com/FossifyOrg/Gallery" target="_blank">Fossify Gallery</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>File Managers</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/FossifyOrg/File-Manager" target="_blank">Fossify File Manager</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">Camera Apps</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://github.com/GrapheneOS/Camera" target="_blank">Secure Camera (GrapheneOS)</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Camera Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/GrapheneOS/Camera" target="_blank">Secure Camera (GrapheneOS)</a></li>
-        </ol>
+      <div class="card">
+        <div class="card-header">File Managers</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://github.com/FossifyOrg/File-Manager" target="_blank">Fossify File Manager</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details closed>
-      <summary>Home Launchers</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://play.google.com/store/apps/details?id=org.n277.lynxlauncher" target="_blank">Lynx Launcher</a></li>
-          <li><a href="https://github.com/8bitKitkat/Olauncher" target="_blank">Olauncher</a></li>
-        </ol>
-      </div>
-    </details>
+    </div>
 
-    <details closed>
-      <summary>Keyboard Applications</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://futo.org/keyboard/" target="_blank">FUTO Keyboard</a></li>
-          <li><a href="https://github.com/FossifyOrg/Keyboard" target="_blank">Fossify Keyboard</a></li>
-          <li><a href="https://github.com/openboard-team/openboard" target="_blank">OpenBoard</a></li>
-        </ol>
-      </div>
-    </details>
-
-    <details closed>
-      <summary>Alternative App Stores</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://f-droid.org/" target="_blank">F-Droid</a></li>
-          <li><a href="https://auroraoss.com/" target="_blank">Aurora Store</a></li>
-        </ol>
-      </div>
-    </details>
-
-    <details closed>
-      <summary>Contacts</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/SimpleMobileTools/Simple-Contacts" target="_blank">Simple Contacts</a></li>
-          <li><a href="https://github.com/FossifyOrg/Contacts" target="_blank">Fossify Contacts</a></li>
-        </ol>
-      </div>
-    </details>
-
-    <details closed>
-      <summary>Phone / Calling Apps</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://github.com/FossifyOrg/Phone" target="_blank">Fossify Phone</a></li>
-        </ol>
-      </div>
-    </details>
-
-    <hr>
-
-    <div class="bottomnav">
-      <p align="center"><b>If you have any suggestions or stuff i should change get in contact and ill consider it.</b></p>
-      
-      <p align="center">For more Alternatives you are able to checkout The following Sites:<br>
-          [ 
-          <a href="https://tuta.com/blog/how-to-leave-google-gmail" target="_blank" rel="noopener">Tuta De-google list</a> 
-          | <a href="https://www.techlore.tech/resources" target="_blank" rel="noopener">Techlore Resources</a> 
-          | <a href="https://www.privacyguides.org/en/tools/" target="_blank" rel="noopener">Privacy Guides</a> 
-          | <a href="https://alternativeto.net/" target="_blank" rel="noopener">AlternativeTo</a> 
-          | <a href="https://restoreprivacy.com/#h-restoreprivacy-resources" target="_blank" rel="noopener">RestorePrivacy Resources</a> 
-          ]
+    <!-- FOOTER NOTE -->
+    <div class="footer-note">
+      <p><b>If you have any suggestions or stuff I should change, get in contact and I'll consider it.</b></p>
+      <p>
+        For more alternatives, check out these sites:<br>
+        [
+        <a href="https://tuta.com/blog/how-to-leave-google-gmail" target="_blank" rel="noopener">Tuta De-google list</a> |
+        <a href="https://www.techlore.tech/resources" target="_blank" rel="noopener">Techlore Resources</a> |
+        <a href="https://www.privacyguides.org/en/tools/" target="_blank" rel="noopener">Privacy Guides</a> |
+        <a href="https://alternativeto.net/" target="_blank" rel="noopener">AlternativeTo</a> |
+        <a href="https://restoreprivacy.com/#h-restoreprivacy-resources" target="_blank" rel="noopener">RestorePrivacy</a>
+        ]
       </p>
     </div>
+
   </main>
-<script>
-    // Toggle main mobile menu (hamburger icon)
+
+  <script>
+    // Mobile Nav Toggles
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.right-nav .menu');
+    if(menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
 
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-
-    // Mobile dropdown toggle script
     const dropdowns = document.querySelectorAll('.right-nav .dropdown > a');
-    
     dropdowns.forEach(dropdown => {
       dropdown.addEventListener('click', (e) => {
-        // Only run this JS handling if we are on a mobile screen width
         if (window.innerWidth <= 768) {
           e.preventDefault();
           const subMenu = dropdown.nextElementSibling;
           if (subMenu) {
             subMenu.classList.toggle('mobile-open');
           }
+        }
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          const yOffset = -130; // offset for sticky nav + main nav
+          const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({top: y, behavior: 'smooth'});
+
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
         }
       });
     });

@@ -8,166 +8,476 @@
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5402/5402751.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-      <!-- Open Graph / Social Media Embed Tags -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <meta property="og:title" content="Videography Resources – Gaming footage, codecs, editing tools" />
   <meta property="og:description" content="Clips and demos from COD, Valorant, Fortnite, CS:GO; plus recording software, codec packs, and HLAE commands." />
   <meta property="og:image" content="https://resourcess.pages.dev/Assets/Prod/video.png" />
   <meta property="og:url" content="https://resourcess.pages.dev/Pages/Production/videography" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Resources" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resources — Free tools & guides" />
-  <meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
-  <meta name="twitter:image" content="https://resourcess.pages.dev/Assets/Prod/video.png" />
 
   <style>
-    /* override centering from main.css */
+    /* ─── Page Override ─────────────────────────────────────────────────── */
     .main-content {
       display: block !important;
       text-align: left !important;
       align-items: unset !important;
       justify-content: unset !important;
-      padding: 30px 40px 60px 40px !important;
-      max-width: 1300px;
-      margin: 0 auto;
-      width: 100%;
+      padding: 0 !important;
+      max-width: 100%;
+      margin: 0 !important;
+      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
     }
 
-    .back-link {
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .back-link a {
-      color: #000;
-      text-decoration: none;
-      font-weight: 500;
-      border: 1px solid #000;
-      padding: 6px 14px;
-      border-radius: 30px;
-      transition: 0.2s;
-    }
-    .back-link a:hover {
-      background: #000;
-      color: #fff;
-    }
-
-    /* details styling with changing arrow */
-    details {
+    /* ─── Header Area (Left Aligned) ────────────────────────────────────── */
+    .page-header {
       background: #fff;
-      margin-bottom: 1.5rem;
-      border: 2px solid #000;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.05);
-      overflow: hidden;
+      border-bottom: 1px solid #eaeaea;
+      padding: 40px 40px;
     }
-    summary {
+    .header-inner {
+      max-width: 100%;
+      margin: 0;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #888;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #000; }
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .page-subtitle {
+      color: #666;
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* ─── Navigation Bar (Left Aligned) ─────────────────────────────────── */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 40px;
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .nav-inner {
+      max-width: 100%;
+      margin: 0;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 16px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #111;
+      border-bottom-color: #111;
+    }
+
+    /* ─── Main Container (Left Aligned, Wide) ───────────────────────────── */
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 30px 40px 80px;
+    }
+
+    /* ─── Section Blocks ────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .section-title i { color: #888; font-size: 1.2rem; }
+
+    /* ─── Game Cards Grid ───────────────────────────────────────────────── */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Dropdown styling (for Gaming sections) */
+    .game-card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .game-card:hover {
+      border-color: #ccc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .game-card summary {
+      padding: 18px 20px;
       font-weight: 700;
-      font-size: 1.3rem;
-      padding: 0.9rem 1.5rem;
-      background: #fafafc;
+      font-size: 1rem;
+      color: #111;
       cursor: pointer;
       list-style: none;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      user-select: none;
+      transition: background 0.2s;
     }
-    summary::-webkit-details-marker { display: none; }
+    .game-card summary::-webkit-details-marker { display: none; }
 
-    /* 1. Reset standard arrows for ALL categories (1st, 2nd, 3rd+ row) */
-    details summary::before {
-      content: "▶" !important; 
-      display: inline-block;
+    .game-card summary::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: #888;
       transition: transform 0.2s ease;
-      transform: rotate(0deg); /* Sideways when closed */
-      font-size: 0.85rem;
-      margin-right: 12px;
+    }
+    .game-card[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .game-card[open] summary {
+      border-bottom: 1px solid #eaeaea;
+      background: #fafafa;
     }
 
-    /* 2. Rotate ONLY the active arrow when its specific container is opened */
-    details[open] > summary::before {
-      content: "▶" !important; 
-      transform: rotate(90deg) !important; /* Points down when open */
-    }
-
-    details[open] summary {
-      border-bottom-color: #000;
-      background: #fff;
-    }
-    .details-content {
-      padding: 1.2rem 1.8rem;
+    .game-body {
+      padding: 20px;
       background: #fff;
     }
 
-    .details-content details {
-      margin: 0.8rem 0;
-      border-width: 1.5px;
-    }
-    .details-content details summary {
-      font-size: 1.1rem;
-      padding: 0.6rem 1.2rem;
-      background: #f9f9ff;
+    .game-card.full-width {
+      grid-column: 1 / -1;
     }
 
-    /* Dropdown smooth animation (keeps the UI fast and snappy) */
-    details[open] > .details-content {
-      animation: slideDown 0.25s ease-out;
+    /* Static Cards (for Software and Playlists) */
+    .card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111;
+      background: #fafafa;
+      border-bottom: 1px solid #eaeaea;
+    }
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
     }
 
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ─── Inner Columns (Fortnite & Valorant) ───────────────────────────── */
+    .fortnite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .col-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #333;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f0f0f0;
     }
 
-    .resource-table, table {
+    .valorant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    .valorant-grid::-webkit-scrollbar { width: 6px; }
+    .valorant-grid::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+    /* ─── Link Lists ────────────────────────────────────────────────────── */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .link-row > a:first-child {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .link-row > a:first-child:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* Style for buttons that look like links */
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.15s;
+      text-align: left;
+    }
+    .link-btn:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    .link-list > a {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .link-list > a:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    table {
       width: 100%;
       border-collapse: collapse;
-      border: 2px solid #000;
-      margin: 1rem 0;
+      font-size: 0.85rem;
     }
     th, td {
-      border: 1px solid #ccc;
-      padding: 10px 12px;
-      vertical-align: top;
+      padding: 8px 0;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
     }
-    th {
-      background: #f0f0f0;
+    th { color: #888; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+    td a { color: #0066cc; text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+
+    /* ─── Badges ────────────────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none !important;
+      transition: opacity 0.2s;
     }
+    .badge:hover { opacity: 0.8; }
+
+    .badge-free { background: #dcfce7; color: #166534; }
+    .badge-video { background: #fef08a; color: #854d0e; }
+    .badge-tutorial { background: #e0f2fe; color: #0369a1; }
+    .badge-ai { background: #f3e8ff; color: #6b21a8; }
+
     hr {
-      margin: 1rem 0;
       border: none;
       height: 1px;
-      background: #ddd;
-    }
-    code {
-      background: #f2f2f2;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-    }
-    .topnav {
-      display: none;
-    }
-    @media (max-width: 768px) {
-      .main-content { padding: 20px 16px !important; }
-      .details-content { padding: 1rem; }
+      background: #eaeaea;
+      margin: 16px 0;
     }
 
-    /* Aesthetic Adjustment: Sharp Edges */
-    details, 
-    summary, 
-    .back-link a {
-      border-radius: 0px !important; 
-      box-shadow: 4px 4px 0 rgba(0,0,0,1); /* High-contrast sharp shadow */
+    .topnav { display: none; }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* MODAL STYLES (For AE Shortcuts)                                    */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      opacity: 1; visibility: visible;
+    }
+    .modal-content {
+      background: #fff;
+      width: 95%;
+      max-width: 1400px;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #eaeaea;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+    }
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #111;
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #888;
+      cursor: pointer;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #111; }
+    .modal-body {
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    /* Shortcut Grid inside Modal */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+    .shortcut-table-wrapper {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .shortcut-table-wrapper h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111;
+      color: #111;
+    }
+    .resource-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .resource-table th, .resource-table td {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 10px 4px;
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+    .resource-table th {
+      background: transparent;
+      font-weight: 600;
+      text-align: left;
+      color: #888;
+      border-bottom: 1px solid #eaeaea;
+    }
+    /* Force the shortcut column to not wrap */
+    .resource-table td:nth-child(2) {
+      white-space: nowrap;
+    }
+    kbd {
+      background: #f4f4f4;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+      padding: 3px 8px;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #111;
+      display: inline-block;
+      margin: 2px;
+    }
+
+    @media (max-width: 1100px) {
+      .shortcuts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .fortnite-grid, .valorant-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .page-header, .nav-bar, .container { padding-left: 20px; padding-right: 20px; }
+      .page-title { font-size: 2rem; }
+      .game-grid { grid-template-columns: 1fr; }
+      .nav-inner { gap: 15px; }
+      .nav-link { font-size: 0.8rem; }
+      .modal-body { padding: 16px; }
+      .shortcuts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-<nav class="nav">
+
+  <nav class="nav">
     <div class="left-nav">
       <h1 class="logo"><a href="../../index.html" style="text-decoration: none; color: inherit;">Resources</a></h1>
     </div>
@@ -217,589 +527,743 @@
     </div>
   </nav>
 
-  <main class="main-content">
-    <div class="back-link"><a href="../../index.html">← Back to Resources</a></div>
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="back-link">← Back to Resources</a>
+      <h1 class="page-title">Videography Resources</h1>
+      <p class="page-subtitle">Clips, demos, recording software, commands, and tools for COD, Valorant, CS:GO, Fortnite, and more.</p>
+    </div>
+  </header>
 
-    <h2>Videography Resources</h2>
+  <!-- Navigation Bar -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="#gaming-footage" class="nav-link active">Gaming Footage</a>
+      <a href="#gaming-resources" class="nav-link">Game Resources</a>
+      <a href="#gaming-commands" class="nav-link">Commands</a>
+      <a href="#software" class="nav-link">Software & Codecs</a>
+      <a href="#downloads" class="nav-link">Playlists & Downloads</a>
+    </div>
+  </div>
 
-    <!-- Codec Resources (unchanged, outside Gaming) -->
-    <details>
-      <summary>Codec Resources</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://codecguide.com/links.htm">Codec Guide: Links</a></li>
-          <li><a href="https://codecguide.com/download_k-lite_codec_pack_mega.htm">K-lite Mega codec Pack</a></li>
-          <li><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></li>
-        </ol>
-      </div>
-    </details>
+  <main class="container">
 
-    <!-- Gaming category - now contains Footage, Resources, and Commands -->
-    <details>
-      <summary>Gaming</summary>
-      <div class="details-content">
-        <ol>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- GAMING FOOTAGE                                                     -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="gaming-footage"><i class="fas fa-gamepad"></i> Gaming Footage & Demos</h2>
+
+    <div class="game-grid">
+
+      <!-- Bo2 -->
+      <details class="game-card">
+        <summary>Black Ops 2 (Bo2)</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZziRuzNf9YV8IZbAeD4kElkL">My Playlist</a> / <a href="https://www.youtube.com/playlist?list=PLq7GentbayToPp4FnWR2B9R9PuHO__qDi">Axis</a></td>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzgr1afKoceq6E-ixM_NzPSH">My Playlist</a> / <a href="https://www.youtube.com/playlist?list=PLZVBKlmRJUPWluU6v_stTyAP83NuyyY8G">Airyz</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- Cod4 -->
+      <details class="game-card">
+        <summary>Call of Duty 4 (Cod4)</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZziGZ6YY_enLqOy5xTOFm1nh">My Playlist</a></td>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgFp58K9-ONcfiJJUufk8py">My Playlist</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- Bo3 -->
+      <details class="game-card">
+        <summary>Black Ops 3 (Bo3)</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj0ggGIL0doMIii6vPGyWp8">My Playlist</a></td>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhRJTfOY2y4oZoP5DaUZMPN">My Playlist</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- MW2 -->
+      <details class="game-card">
+        <summary>Modern Warfare 2 (MW2)</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgVjhCFUjmXmMFudbjjbO8o">My Playlist</a></td>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgHCfAXSpGI360-1ckPEdEw">My Playlist</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- CS:GO -->
+      <details class="game-card">
+        <summary>CS:GO</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzjm3U9JQh-WT0rMA2moWb6W">My Playlist</a></td>
+              <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzh-zIPeVu2ObmPPA5hSIXVq">My Playlist</a> / <a href="resources/videography/demodoc/democdoc.html">Demo Doc</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- Apex -->
+      <details class="game-card">
+        <summary>Apex Legends</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj_Pn3g2QVekFPpUkY50Upw">My Playlist</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Minecraft -->
+      <details class="game-card">
+        <summary>Minecraft</summary>
+        <div class="game-body">
+          <table>
+            <tr><th>Clips</th><th>Demos</th></tr>
+            <tr>
+              <td>
+                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj63IE1eF-O1KztgqBDV36g">My Youtube Playlist</a><br>
+                <a href="https://drive.google.com/file/d/1Pdy97sgha8YgjqFkY-N-_o1vzh_WWLXr/view">HyperHC (Compressed)</a><br>
+                <code style="font-size:0.75rem; display:block; margin:4px 0;">Pass: fatimasex1991</code>
+                <a href="https://drive.google.com/drive/folders/1Y90RtWJ33TxBfbEC0Jw5JbOmq_qsnP0w?usp=sharing">Minecraft HC</a>
+              </td>
+              <td><a href="https://drive.google.com/drive/folders/162UOszhvI2pu80b30weU8qfrpjgWEMqN">Uni23</a></td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <!-- Dancing -->
+      <details class="game-card">
+        <summary>Dancing</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjVQm1IqZJstopdlN8gbqEb">Playlist</a>
+            <a href="https://www.youtube.com/shorts/BzzPdtGewjI">Random Short</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Genshin -->
+      <details class="game-card">
+        <summary>Genshin Impact</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjeIafH5ySWnK3PyCv2JXKC">Playlist</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- AMV -->
+      <details class="game-card">
+        <summary>AMV</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <a href="https://www.youtube.com/playlist?list=PLi4K6autuHoEpFyPxthDoE1pIFBSyIjAZ">Previews</a>
+            <a href="https://ringwitdatwixtor.com/">Downloads</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Valorant (Spans full width) -->
+      <details class="game-card full-width">
+        <summary>Valorant</summary>
+        <div class="game-body">
+          <div class="valorant-grid">
+            <div>
+              <h4 class="col-title">Clips & Edits</h4>
+              <div class="link-list">
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1KLPFeKitaIi9btlSZXZQno7fGUTiLpry">Miniyata Fragshow</a>
+                  <a href="https://youtu.be/QZM7pc8lPic" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1HWDRvO6XWfD8Tc0iIkxoIL-xAolzHJNT">Hnbn</a>
+                  <a href="https://youtu.be/hv9uhwNrdOU" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1kkhn79rX1WwBK8rMjCa3kK_uvB7kIgRu">Crucible Clips</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1BoSxdy-pFp3qiPv6wKvumLUYd8o7gq1h">Anima</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/1/folders/1tOxTnLIYL6Dxmph0Bxzxb6CEB15qXyZ2">Random 1</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1naJM51fExGj0MpfyPLQsWPC7Hw0YTdOi">Random 2 / Ikura Clips</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1_JgRivPRRSnsCfySpiqvNWlbKMF0eQKK">Random 3</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1OwBfnBZtk9Wt0GNQ8LDN57OVRVectetW">Random 4</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1fFv6zAZmHEF-sZJuZGC1MmG0SPh61Bcu">Horaec</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1tSAZqP9PzsBu8E9DH2pdZqOWETidFZv2?usp=sharing">Aerobe EC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1MNSnN31mrum_IzziG_MAkuTO8nyd1Ube">Zee9x</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1Q-yQT82q3IfROffqqzYLkuk3bEhuH1B2">Random HC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1pvDyfLzB8fh9sT73IQWh9aRBafCz9t5D">Ultec3</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1jyFqLFnYOGkc7_ZJ5mF0TavsjSlWX_Hi">Shizuka EC</a></div>
+                <div class="link-row"><a href="https://www.youtube.com/watch?v=Zq6gpd3FqX0">Yams | Valorant Edit</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/13RwdNknEQSytVKZy5cMtfYFXRKkLMJOp">Practice</a></div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1GiWjE7GaiFsHfg6JgGejcL9TP5mXudev">Beside You</a>
+                  <a href="https://youtu.be/92MEWLJjjSA" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1YaC8CWK681b0hmTyLpHNYgT5k-zAzIaR">Jackie Brown</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/18tfte4Rqn9zgy3_PDJ7ggUnkC_TNF523">Airikan</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1YCmgOvILJITRCCRUT3bD7KZGJsWu1adW">Im Good Boy</a></div>
+              </div>
+            </div>
+            <div>
+              <h4 class="col-title">Demos</h4>
+              <div class="link-list">
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/16g8T_ybTiv7PO8OFMX3L3THOpAnybAgV">Arcadia</a>
+                  <a href="https://youtu.be/yRSpVa5P77s" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1LFxIqr8vucpQyHBGsDg4qzZBeS2D1EH4">Wish</a>
+                  <a href="https://youtu.be/LWNOgbR2JT4" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1Ebk6PJUJf8q1sWt9RvyDu3edWDTwOd7W">Sweet Tooth</a>
+                  <a href="https://www.youtube.com/watch?v=WWlRqnvnyOk" class="badge badge-video" target="_blank">Video</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Fortnite (Spans full width, 3 columns) -->
+      <details class="game-card full-width">
+        <summary>Fortnite (ForkKnife)</summary>
+        <div class="game-body">
+          <div class="fortnite-grid">
+
+            <div>
+              <h4 class="col-title">Trickshots</h4>
+              <div class="link-list">
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1TCBivNHAZx1lDIpGPR2DrSwfFH0U6s0K">Sprezz</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1qRVXKKHpu62ob0As6nwJEL55end89Cu5">Retro</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1vd5P6AxPfQLftelP9LUXPEeV_7y7uoHQ">Amity1kRC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1uXOvN39nH5oBUBoBHGQiNxsLsxgjFsSr">Norcal EC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1F2Ly8mrpbRTxbieLKIzX9hF_aYFy8Fgj">JoshyyECV2</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1LWjU1cMGSz_eSMURl47BmGxon3fjZohy">TCEC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1HfnyQJ5WvvC-Q4hktjcMZZXZjng0Y21t">Hora EC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1bfbl3YiDXUKBVS4mll6bJzw8kJUUwJWw">Ultec3</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/3/folders/1yMrPCVuo7IqaWul56NpEgPLUqV510jrR">Random HC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1VTr3U0WHj389ZLbDlt67xJBEXJGsc2Oy">Chwys Clip Pack 1</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1bl3Og6AODaES69_ZAHjsybFgPSFH3UdT">Chwys Clip Pack 2</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1LwAm2pOnwYTQpm92gjx4Lvz-NTg_FYSf">Perandor</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/14h08_gd12hsLXBJ6E_xmfA6gT60zu5X2">Honor RC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1uaSQqhsENEcbpYya3jtADYLFz1mKl0hX">Ignite</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/mobile/folders/1lrIb6uULJ_ImNWB3Whag1zcX29mRSVVu">Random Clip Pack</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1_1f5DhXaPAoAkKY3FhyRGot4PTU_XCL_">Gamer Biceps</a></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="col-title">Creative</h4>
+              <div class="link-list">
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1xyTYabq_l0ss4IP_nBxoYBBY7yYp7NXn">Honor RC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/10r9XJoPgePDc-k-ly0uPp1E-a5TylmdB">VXSEC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1GqTgnNyG5a88_1eXwpuNYuEbr2c2PLU8">T1 Nate</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/mobile/folders/134Pn5VFtgWmcghf4w7VAVoRZTHOHxcIO?usp=sharing">Brady X Cxltures</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1MpqlGJsBJr7YnrflPM116avSsNFnijgo">Raider 464</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1FxPjMpxGm-0ZoMBTfeXIB13W0omfVPJ5">GamerBicepsEC</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1sAOWq9khONB1vYyssnQHgNO_9LuhbXwn">Random Stew Twitter</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1tm8Dmr-cKVr_UB9UFFpLpy9gHEaM_6-v">Lannec</a></div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1TysuVDPcG_mnlaJ6cczIJsyPoli3ZJRE">OG FN</a>
+                  <a href="https://www.youtube.com/watch?v=CSRWtCrveKw" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/1/folders/1NCxMixkTa07S9LLF3XgmQ8a9AZYRaUWN">Senix</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/mobile/folders/1ZBIBzixgzYU0GYoBmcq3cY3hUMZwRfpN?usp=sharing">Kylix Exotic Clip pack</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1K6ZBq9g8M8unqvskrT8IsRnu7TQEHy0D?usp=sharing">Pham</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1NY-sW_MW_UvJLHcCQ-_Hz5i370noAqI5">225FN</a></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="col-title">Pre-Recs</h4>
+              <div class="link-list">
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1vP_Ubn7Vi8RVDDVcjc5old4atJWIyl5o">SLHC #1</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1mxnsncVct74bq4C_q_p2D-nOIRNbXGpR">Austin HC #1</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/10w42vKcjx5gVy9tiCP641hSNTFUrLJt-">Random #1</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/u/0/folders/1HCg8BZBCOvkqoX2QfMRXzEDyC2WljtGW">Random #2</a></div>
+                <div class="link-row"><a href="https://drive.google.com/drive/mobile/folders/1wZIRwYt8dyDEbCWE7AejSyQtwKduwSUe?usp=sharing">Random ShillHC #3</a></div>
+                <div class="link-row"><a href="https://www.mediafire.com/file/m1md9fe47xy5jxv/YES_OR_YES_%2528clips_in_desc%2529.rar/file">Yes or Yes</a></div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1oBV42xkcAh-3mlasHLiF1GfSlYMNXaH8">Half Off</a>
+                  <a href="https://youtu.be/48xAL5zLjh8" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/15LjD2ihG-W2c3cxtPOcnbaRhTe8PbnqX">Chances</a>
+                  <a href="https://youtu.be/qtvFHwpZDVY?t=1" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1nBuLvORSawuqhK01B3evISriiNO0JEyT">Ikura 3hc</a>
+                  <a href="https://youtu.be/HnPX700D9EQ" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://mega.nz/file/dAJzHQRL#Qd67K_AzySji0SJLKpPHA8_M3EGG1gh7eRxn-0xe440">Atomic Girl</a>
+                  <a href="https://youtu.be/VuGigE0XKiA" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1f7NfaVE4_c-atxnaukAQgIEFOHVYXLFB">8Bit</a>
+                  <a href="https://youtu.be/Ge592s_LQ68" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1EK6orTrSS_yI19pAqcgFq3-BQsjF17cY">Roses</a>
+                  <a href="https://youtu.be/le8J9NR7f2g" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://mega.nz/file/lFpAlQSR#YlfJpNewtWeXE-yUPILEpAOXjasvSWpryAR8_wOlG3U">Skylights</a>
+                  <a href="https://youtu.be/NxD1lQZaXxQ" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://mega.nz/file/ZQ5HEaaR#cDVPik08NqRUDHKNkthdwqXW0ycVxAET1G2c8DPL4q4">Black Soap</a>
+                  <a href="https://youtu.be/It5wKSG7FhU" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://mega.nz/file/YQQGQZKR#n06nOuQsCPhUP56bOvmy1MzNTUeIPilWvVAjpe1ryq0">Fashion Art</a>
+                  <a href="https://youtu.be/LdPHFwbJ7K4" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://mega.nz/folder/a1sCXaQQ#xAUi-NaSjQ5KJVzRjNQc_A">Mine</a>
+                  <a href="https://youtu.be/EBrAJ36X1uQ" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1diMRWO2JTMssu2fZQEtXlopIIyBKwZpT">Hallucinate</a></div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1svFmG5nsXsUo5KeiLVKSxE6XBLUgsWaf">Lonely</a>
+                  <a href="https://www.youtube.com/watch?v=z2RTuvbjpsk" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row">
+                  <a href="https://drive.google.com/drive/folders/1YULwm7NTWFBVk5Xr_7M9AxHAlG4-5ygq">Feel Special</a>
+                  <a href="https://www.youtube.com/watch?v=bMKY0PMTvQw" class="badge badge-video" target="_blank">Video</a>
+                </div>
+                <div class="link-row"><a href="https://drive.google.com/drive/folders/1Xc2yxGCxl8me2WXpBdubJktoAGUNc8hb">Danger</a></div>
+              </div>
+            </div>
+
+          </div>
           <hr>
+          <a href="https://docs.google.com/document/d/1SZDhPXFxBli3bIqVJ9yPS4LlsCrVxpNGwv2IPXk7m-8/edit" style="display:block; text-align:center; padding:10px; background:#f0f0f0; border-radius:6px; font-weight:600;">Random Acronix Clip Dock</a>
+        </div>
+      </details>
 
-          <!-- Footage | Demos & Pre Recs (original) -->
-          <Details>
-            <summary>Footage | <b>Demos & Pre Recs</b></summary>
-            <div class="details-content">
-              <ol>
-                <hr>
+    </div> <!-- End of Footage Grid -->
 
-                <!-- Bo2 -->
-                <Details>
-                  <summary>Bo2</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr>
-                        <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZziRuzNf9YV8IZbAeD4kElkL">My Playlist</a> / <a href="https://www.youtube.com/playlist?list=PLq7GentbayToPp4FnWR2B9R9PuHO__qDi">Axis</a></td>
-                        <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzgr1afKoceq6E-ixM_NzPSH">My Playlist</a> / <a href="https://www.youtube.com/playlist?list=PLZVBKlmRJUPWluU6v_stTyAP83NuyyY8G">Airyz</a></td>
-                      </tr>
-                    </table>
-                  </div>
-                </Details>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- GAME RESOURCES                                                     -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="gaming-resources"><i class="fas fa-tools"></i> Game Resources & Tools</h2>
+    <div class="game-grid">
 
-                <!-- Cod4 -->
-                <Details>
-                  <summary>Cod4</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZziGZ6YY_enLqOy5xTOFm1nh">My Playlist</a></td><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgFp58K9-ONcfiJJUufk8py">My Playlist</a></td></tr>
-                    </table>
-                  </div>
-                </Details>
+      <details class="game-card">
+        <summary>Cod4 Resources</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://github.com/kruumy/cod4-editing-mod">Editing Mod</a></div>
+            <div class="link-row"><a href="https://codmvm.com/">CodMVM Launcher</a></div>
+            <div class="link-row"><a href="https://xoxor4d.github.io/projects/iw3xo/">IW3XO Homepage (Guide)</a></div>
+            <div class="link-row"><a href="https://github.com/xoxor4d/iw3xo-dev/releases">Dvar List Github</a></div>
+          </div>
+        </div>
+      </details>
 
-                <!-- Bo3 -->
-                <Details>
-                  <summary>Bo3</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj0ggGIL0doMIii6vPGyWp8">My Playlist</a></td><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhRJTfOY2y4oZoP5DaUZMPN">My Playlist</a></td></tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- MW2 -->
-                <Details>
-                  <summary>MW2</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgVjhCFUjmXmMFudbjjbO8o">My Playlist</a></td><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgHCfAXSpGI360-1ckPEdEw">My Playlist</a></td></tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- CS:GO -->
-                <Details>
-                  <summary>CS:GO</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzjm3U9JQh-WT0rMA2moWb6W">My Playlist</a></td><td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzh-zIPeVu2ObmPPA5hSIXVq">My Playlist</a> / <a href="resources/videography/demodoc/democdoc.html">Demo Doc</a></td></tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- Valorant -->
-                <Details>
-                  <summary>Valorant</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr>
-                        <td>
-                          <a href="https://drive.google.com/drive/folders/1KLPFeKitaIi9btlSZXZQno7fGUTiLpry">Miniyata Fragshow</a> (<a href="https://youtu.be/QZM7pc8lPic">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1HWDRvO6XWfD8Tc0iIkxoIL-xAolzHJNT">Hnbn</a> (<a href="https://youtu.be/hv9uhwNrdOU">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1kkhn79rX1WwBK8rMjCa3kK_uvB7kIgRu">crucible clips</a><br>
-                          <a href="https://drive.google.com/drive/folders/1BoSxdy-pFp3qiPv6wKvumLUYd8o7gq1h">Anima</a><br>
-                          <a href="https://drive.google.com/drive/u/1/folders/1tOxTnLIYL6Dxmph0Bxzxb6CEB15qXyZ2">Random</a><br>
-                          <a href="https://drive.google.com/drive/folders/1naJM51fExGj0MpfyPLQsWPC7Hw0YTdOi">Random</a><br>
-                          <a href="https://drive.google.com/drive/folders/1_JgRivPRRSnsCfySpiqvNWlbKMF0eQKK">Random</a><br>
-                          <a href="https://drive.google.com/drive/folders/1OwBfnBZtk9Wt0GNQ8LDN57OVRVectetW">Random</a><br>
-                          <a href="https://drive.google.com/drive/folders/1naJM51fExGj0MpfyPLQsWPC7Hw0YTdOi">Ikura clips</a><br>
-                          <a href="https://drive.google.com/drive/folders/1fFv6zAZmHEF-sZJuZGC1MmG0SPh61Bcu">Horaec</a><br>
-                          <a href="https://drive.google.com/drive/folders/1tSAZqP9PzsBu8E9DH2pdZqOWETidFZv2?usp=sharing">Aerobe EC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1MNSnN31mrum_IzziG_MAkuTO8nyd1Ube">Zee9x</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/1Q-yQT82q3IfROffqqzYLkuk3bEhuH1B2">Random HC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1pvDyfLzB8fh9sT73IQWh9aRBafCz9t5D">Ultec3</a><br>
-                          <a href="https://drive.google.com/drive/folders/1jyFqLFnYOGkc7_ZJ5mF0TavsjSlWX_Hi">Shizuka ec</a><br>
-                          <a href="https://www.youtube.com/watch?v=Zq6gpd3FqX0">Yams | Valorant Edit</a><br>
-                          <a href="https://drive.google.com/drive/folders/13RwdNknEQSytVKZy5cMtfYFXRKkLMJOp">Practice</a><br>
-                          <a href="https://drive.google.com/drive/folders/1GiWjE7GaiFsHfg6JgGejcL9TP5mXudev">Beside you</a> (<a href="https://youtu.be/92MEWLJjjSA">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1YaC8CWK681b0hmTyLpHNYgT5k-zAzIaR">Jackie Brown</a><br>
-                          <a href="https://drive.google.com/drive/folders/18tfte4Rqn9zgy3_PDJ7ggUnkC_TNF523">Airikan</a><br>
-                          <a href="https://drive.google.com/drive/folders/1YCmgOvILJITRCCRUT3bD7KZGJsWu1adW">Im Good Boy</a>
-                        </td>
-                        <td>
-                          <a href="https://drive.google.com/drive/folders/16g8T_ybTiv7PO8OFMX3L3THOpAnybAgV">Arcadia</a> (<a href="https://youtu.be/yRSpVa5P77s">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1LFxIqr8vucpQyHBGsDg4qzZBeS2D1EH4">Wish</a> (<a href="https://youtu.be/LWNOgbR2JT4">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1Ebk6PJUJf8q1sWt9RvyDu3edWDTwOd7W">Sweet Tooth</a> (<a href="https://www.youtube.com/watch?v=WWlRqnvnyOk">Video</a>)
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- Apex -->
-                <Details>
-                  <summary>Apex</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td colspan="2"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj_Pn3g2QVekFPpUkY50Upw">Mine</a></td></tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- Minecraft -->
-                <Details>
-                  <summary>Minecraft</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr>
-                        <td><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3Zzj63IE1eF-O1KztgqBDV36g">My Youtube Playlist</a><br><a href="https://drive.google.com/file/d/1Pdy97sgha8YgjqFkY-N-_o1vzh_WWLXr/view">HyperHC</a> <b>(Compressed)</b><br><ol>Password: fatimasex1991</ol> <a href="https://drive.google.com/drive/folders/1Y90RtWJ33TxBfbEC0Jw5JbOmq_qsnP0w?usp=sharing">Minecraft HC</a> </td>
-                        <td><a href="https://drive.google.com/drive/folders/162UOszhvI2pu80b30weU8qfrpjgWEMqN">Uni23</a></td>
-                      </tr>
-                    </table>
-                  </div>
-                </Details>
-
-                <!-- Dancing -->
-                <details>
-                  <summary>Dancing</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td colspan="2"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjVQm1IqZJstopdlN8gbqEb">Playlist</a> / <a href="https://www.youtube.com/shorts/BzzPdtGewjI">Random Short</a></td></tr>
-                    </table>
-                  </div>
-                </details>
-
-                <!-- Genshin Impact -->
-                <details>
-                  <summary>Geshin Impact</summary>
-                  <div class="details-content">
-                    </table>
-                     
-                      <tr><td colspan="2"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjeIafH5ySWnK3PyCv2JXKC">Playlist</a></td></tr>
-                    </table>
-                  </div>
-                </details>
-
-                <!-- AMV -->
-                <details>
-                  <summary>AMV</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Clips</th><th>Demos</th></tr>
-                      <tr><td colspan="2"><a href="https://www.youtube.com/playlist?list=PLi4K6autuHoEpFyPxthDoE1pIFBSyIjAZ">Previews</a> - <a href="https://ringwitdatwixtor.com/">Downloads</a></td></tr>
-                    </table>
-                  </div>
-                </details>
-
-                <!-- Fortnite -->
-                <DETAILS>
-                  <summary>ForkKnife</summary>
-                  <div class="details-content">
-                    <table>
-                      <tr><th>Trickshots</th><th>Creative</th><th>Pre-Recs</th></tr>
-                      <tr>
-                        <td>
-                          <a href="https://drive.google.com/drive/folders/1TCBivNHAZx1lDIpGPR2DrSwfFH0U6s0K">Sprezz</a><br>
-                          <a href="https://drive.google.com/drive/folders/1qRVXKKHpu62ob0As6nwJEL55end89Cu5">Retro</a><br>
-                          <a href="https://drive.google.com/drive/folders/1vd5P6AxPfQLftelP9LUXPEeV_7y7uoHQ">Amity1kRC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1uXOvN39nH5oBUBoBHGQiNxsLsxgjFsSr">Norcal EC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1F2Ly8mrpbRTxbieLKIzX9hF_aYFy8Fgj">JoshyyECV2</a><br>
-                          <a href="https://drive.google.com/drive/folders/1LWjU1cMGSz_eSMURl47BmGxon3fjZohy">TCEC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1HfnyQJ5WvvC-Q4hktjcMZZXZjng0Y21t">hora ec</a><br>
-                          <a href="https://drive.google.com/drive/folders/1bfbl3YiDXUKBVS4mll6bJzw8kJUUwJWw">Ultec3</a><br>
-                          <a href="https://drive.google.com/drive/u/3/folders/1yMrPCVuo7IqaWul56NpEgPLUqV510jrR">random hc</a><br>
-                          <a href="https://drive.google.com/drive/folders/1VTr3U0WHj389ZLbDlt67xJBEXJGsc2Oy">Chwys Clip Pack 1</a><br>
-                          <a href="https://drive.google.com/drive/folders/1bl3Og6AODaES69_ZAHjsybFgPSFH3UdT">Chwys Clip Pack 2</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/1LwAm2pOnwYTQpm92gjx4Lvz-NTg_FYSf">Perandor</a><br>
-                          <a href="https://drive.google.com/drive/folders/14h08_gd12hsLXBJ6E_xmfA6gT60zu5X2">Honor RC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1uaSQqhsENEcbpYya3jtADYLFz1mKl0hX">Ignite</a><br>
-                          <a href="https://drive.google.com/drive/mobile/folders/1lrIb6uULJ_ImNWB3Whag1zcX29mRSVVu">Random Clip Pack</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/1_1f5DhXaPAoAkKY3FhyRGot4PTU_XCL_">Gamer Biceps</a><br>
-                        </td>
-                        <td>
-                          <a href="https://drive.google.com/drive/folders/1xyTYabq_l0ss4IP_nBxoYBBY7yYp7NXn">Honor RC</a><br>
-                          <a href="https://drive.google.com/drive/folders/10r9XJoPgePDc-k-ly0uPp1E-a5TylmdB">VXSEC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1GqTgnNyG5a88_1eXwpuNYuEbr2c2PLU8">T1 Nate</a><br>
-                          <a href="https://drive.google.com/drive/mobile/folders/134Pn5VFtgWmcghf4w7VAVoRZTHOHxcIO?usp=sharing">Brady X Cxltures</a><br>
-                          <a href="https://drive.google.com/drive/folders/1MpqlGJsBJr7YnrflPM116avSsNFnijgo">Raider 464</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/1FxPjMpxGm-0ZoMBTfeXIB13W0omfVPJ5">GamerBicepsEC</a><br>
-                          <a href="https://drive.google.com/drive/folders/1sAOWq9khONB1vYyssnQHgNO_9LuhbXwn">Random Stew Twitter</a><br>
-                          <details>
-                            <summary><a href="https://drive.google.com/drive/folders/1ZJLKvGwzT_Zv75HahDiqS_U__fT4wLH_">Overtime</a></summary>
-                            <div class="details-content">
-                              <a href="https://drive.google.com/drive/folders/1bPd_7FfW7re2iMYp941oDqm-S7V10QH-">Pham</a><br>
-                              <a href="https://drive.google.com/drive/folders/1ViXOw7ClXHoHs0ueJfnypFkeNvVL_35o">Roan</a><br>
-                              <a href="https://drive.google.com/drive/folders/1KQQxg6Gl_0M7C0PosBnXQdVas8S6hibY">Slay</a><br>
-                              <a href="https://drive.google.com/drive/folders/1opnRPiXxITvNRylfpkRMvzMZ8pQasVZz">Vynla</a>
-                            </div>
-                          </details>
-                          <a href="https://drive.google.com/drive/u/0/folders/1tm8Dmr-cKVr_UB9UFFpLpy9gHEaM_6-v">Lannec</a><br>
-                          <a href="https://drive.google.com/drive/folders/1TysuVDPcG_mnlaJ6cczIJsyPoli3ZJRE">OG FN</a> (<a href="https://www.youtube.com/watch?v=CSRWtCrveKw">Video</a>) <br>
-                          <a href="https://drive.google.com/drive/u/1/folders/1NCxMixkTa07S9LLF3XgmQ8a9AZYRaUWN">Senix</a><br>
-                          <a href="https://drive.google.com/drive/folders/1F2Ly8mrpbRTxbieLKIzX9hF_aYFy8Fgj">JoshyyEC V2</a><br>
-                          <a href="https://drive.google.com/drive/mobile/folders/1ZBIBzixgzYU0GYoBmcq3cY3hUMZwRfpN?usp=sharing">Kylix Exotic Clip pack</a><br>
-                          <a href="https://drive.google.com/drive/folders/1K6ZBq9g8M8unqvskrT8IsRnu7TQEHy0D?usp=sharing">Pham</a><br>
-                          <a href="https://drive.google.com/drive/folders/1NY-sW_MW_UvJLHcCQ-_Hz5i370noAqI5">225FN</a><br>
-                        </td>
-                        <td>
-                          <a href="https://drive.google.com/drive/folders/1vP_Ubn7Vi8RVDDVcjc5old4atJWIyl5o">SLHC #1</a><br>
-                          <a href="https://drive.google.com/drive/folders/1mxnsncVct74bq4C_q_p2D-nOIRNbXGpR">Austin HC #1</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/10w42vKcjx5gVy9tiCP641hSNTFUrLJt-">Random #1</a><br>
-                          <a href="https://drive.google.com/drive/u/0/folders/1HCg8BZBCOvkqoX2QfMRXzEDyC2WljtGW">Random #2</a><br>
-                          <a href="https://drive.google.com/drive/mobile/folders/1wZIRwYt8dyDEbCWE7AejSyQtwKduwSUe?usp=sharing">Random ShillHC #3</a><br>
-                          <a href="https://www.mediafire.com/file/m1md9fe47xy5jxv/YES_OR_YES_%2528clips_in_desc%2529.rar/file">Yes or Yes</a><br>
-                          <a href="https://drive.google.com/drive/folders/1oBV42xkcAh-3mlasHLiF1GfSlYMNXaH8">Half off</a> (<a href="https://youtu.be/48xAL5zLjh8">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/15LjD2ihG-W2c3cxtPOcnbaRhTe8PbnqX">Chances</a> (<a href="https://youtu.be/qtvFHwpZDVY?t=1">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1nBuLvORSawuqhK01B3evISriiNO0JEyT">Ikura 3hc</a> (pass in <a href="https://youtu.be/HnPX700D9EQ">video</a>)<br>
-                          <a href="https://mega.nz/file/dAJzHQRL#Qd67K_AzySji0SJLKpPHA8_M3EGG1gh7eRxn-0xe440">Atomic Girl</a> (<a href="https://youtu.be/VuGigE0XKiA">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1f7NfaVE4_c-atxnaukAQgIEFOHVYXLFB">8Bit</a> (<a href="https://youtu.be/Ge592s_LQ68">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1EK6orTrSS_yI19pAqcgFq3-BQsjF17cY">Roses</a> (<a href="https://youtu.be/le8J9NR7f2g">Video</a>)<br>
-                          <a href="https://mega.nz/file/lFpAlQSR#YlfJpNewtWeXE-yUPILEpAOXjasvSWpryAR8_wOlG3U">Skylights</a> (<a href="https://youtu.be/NxD1lQZaXxQ">Video</a>)<br>
-                          <a href="https://mega.nz/file/ZQ5HEaaR#cDVPik08NqRUDHKNkthdwqXW0ycVxAET1G2c8DPL4q4">Black Soap</a> (<a href="https://youtu.be/It5wKSG7FhU">Video</a>)<br>
-                          <a href="https://mega.nz/file/YQQGQZKR#n06nOuQsCPhUP56bOvmy1MzNTUeIPilWvVAjpe1ryq0">Fashion Art</a> (<a href="https://youtu.be/LdPHFwbJ7K4">Video</a>)<br>
-                          <a href="https://mega.nz/folder/a1sCXaQQ#xAUi-NaSjQ5KJVzRjNQc_A">Mine</a> (<a href="https://youtu.be/EBrAJ36X1uQ">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1diMRWO2JTMssu2fZQEtXlopIIyBKwZpT">Hallucinate</a><br>
-                          <a href="https://drive.google.com/drive/folders/1svFmG5nsXsUo5KeiLVKSxE6XBLUgsWaf">Lonely</a> (<a href="https://www.youtube.com/watch?v=z2RTuvbjpsk">Video</a>)<br>
-                          <a href="https://drive.google.com/drive/folders/1YULwm7NTWFBVk5Xr_7M9AxHAlG4-5ygq">Feel Special</a> (<a href="https://www.youtube.com/watch?v=bMKY0PMTvQw">Video</a>) <br>
-                          <a href="https://drive.google.com/drive/folders/1Xc2yxGCxl8me2WXpBdubJktoAGUNc8hb">Danger</a><br>
-                        </td>
-                      </tr>
-                    </table>
-                    <hr>
-                    <a href="https://docs.google.com/document/d/1SZDhPXFxBli3bIqVJ9yPS4LlsCrVxpNGwv2IPXk7m-8/edit">Random Acronix Clip Dock</a>
-                  </div>
-                </DETAILS>
-              </ol>
+      <details class="game-card">
+        <summary>Bo2 Resources</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <div class="link-row">
+              <a href="https://youtu.be/vY-Fb_B1JaM">Bo2 Recording Tutorial</a>
+              <span class="badge badge-tutorial">Tutorial</span>
             </div>
-          </Details>
+            <div class="link-row"><a href="https://ardiium.gumroad.com/l/t6tc?layout=profile">T6TC Beta Texture Changer</a></div>
+            <div class="link-row"><a href="https://www.mediafire.com/file/6xj8wuc26o0kf3w/Redacted_LAN.7z/file">Redacted</a></div>
+            <div class="link-row"><a href="https://discord.com/invite/nuxtauNV9D">Team A Discord</a></div>
+            <div class="link-row"><a href="https://airyz.xyz/p/t6-advanced-dolly/">Advanced Dolly Cam</a></div>
+            <div class="link-row"><a href="https://airyz.xyz/p/t6gr/">T6GR</a></div>
+            <div class="link-row"><a href="https://gmzorz.com/bo2dvars.html">Dvars & Commands</a></div>
+          </div>
+        </div>
+      </details>
 
-          <!-- ========== RESOURCES SECTION (moved inside Gaming) ========== -->
-          <details>
-            <summary>Resources</summary>
-            <div class="details-content">
-              <ol>
-                <hr>
-
-                <!-- Cod4 -->
-                <details>
-                  <summary>Cod4</summary>
-                  <div class="details-content">
-                    <ol>
-                      <hr>
-                      <a href="https://github.com/kruumy/cod4-editing-mod">Editing Mod</a><br>
-                      <a href="https://codmvm.com/">CodMVM Launcher</a><br>
-                      IW3XO Homepage (<a href="https://xoxor4d.github.io/projects/iw3xo/">Guide</a>)<br>
-                      <a href="https://github.com/xoxor4d/iw3xo-dev/releases">Dvar List Github</a>
-                      <hr>
-                    </ol>
-                  </div>
-                </details>
-
-                <!-- Bo2 -->
-                <details>
-                  <summary>Bo2</summary>
-                  <div class="details-content">
-                    <ol>
-                      <hr>
-                      (<a href="https://youtu.be/vY-Fb_B1JaM">Bo2 Recording Tutorial</a>)
-                      <hr>
-                      T6TC (<a href="https://ardiium.gumroad.com/l/t6tc?layout=profile">Beta Texture Changer</a>)<br>
-                      <a href="https://www.mediafire.com/file/6xj8wuc26o0kf3w/Redacted_LAN.7z/file">Redacted</a><br>
-                      <a href="https://discord.com/invite/nuxtauNV9D">Team A Discord</a><br>
-                      <ul>
-                        <hr>
-                        <li><a href="https://airyz.xyz/p/t6-advanced-dolly/">Advanced Dolly cam</a></li>
-                        <li><a href="https://airyz.xyz/p/t6gr/">T6GR</a></li>
-                        <li>V4 Console is in the discord</li>
-                        <hr>
-                      </ul>
-                      <a href="https://gmzorz.com/bo2dvars.html">Dvars & Commands</a>
-                      <hr>
-                    </ol>
-                  </div>
-                </details>
-
-                <!-- Bo3 -->
-                <details>
-                  <summary>Bo3</summary>
-                  <div class="details-content">
-                    <ul>
-                      <hr>
-                      <a href="https://airyz.xyz/categories/black-ops-iii/">Aiyrz's Resources</a>
-                      <hr>
-                      <ul>
-                        <li><a href="https://airyz.xyz/p/boiii-for-editing/">Bo3 Guide for Demos and stuff</a></li>
-                        <li><a href="https://airyz.xyz/p/t7-advanced-dolly/">T7 Advanced Dolly Cams</a></li>
-                        <li><a href="https://airyz.xyz/p/bo3-tool/">Bo3 Tool</a></li>
-                      </ul>
-                      <hr>
-                      <a href="https://youtu.be/RThmDc8gbzY">How to record Black ops 3 (Boiii)</a> (tutorial on how to actual record povs and cines)<br>
-                      <a href="https://youtu.be/l08k6rc6qa4">BOIII editing tutorial</a> (How to setup the game files and demos etc..)
-                      <hr>
-                    </ul>
-                  </div>
-                </details>
-
-                <!-- CS:GO -->
-                <details>
-                  <summary>CS:GO</summary>
-                  <div class="details-content">
-                    <ol>
-                      <hr>
-                      <a href="https://www.advancedfx.org/download/">HLAE</a><br>
-                      <a href="https://developer.valvesoftware.com/wiki/List_of_Counter-Strike:_Global_Offensive_console_commands_and_variables">Cvars & Commands</a><br>
-                      <a href="https://github.com/advancedfx/advancedfx/issues/199">Recording Demos</a><br>
-                      <details>
-                        <summary>Different Info Stuff idk</summary>
-                        <div class="details-content">
-                          <hr>
-                          <ol>
-                            <a href="https://totalcsgo.com/commands">Command List</a><br>
-                            <a href="https://github.com/advancedfx/advancedfx/wiki/Other-software">Related Software</a><br>
-                            <a href="https://github.com/advancedfx/advancedfx/wiki/Source%3ACommands">Source Commands</a><br>
-                            <a href="https://github.com/advancedfx/advancedfx/wiki/Tutorials">Tutorials</a><br>
-                            <a href="https://github.com/advancedfx/advancedfx/wiki/GoldSrc%3ACommands">GoldSrc:Commands</a>
-                          </ol>
-                        </div>
-                      </details>
-                      <hr>
-                    </ol>
-                  </div>
-                </details>
-
-                <a href="https://reshade.me/">Reshade</a> <br>
-                <a href="resources/FREE OVERLAYSFX PACK 2500 OVERLAYS.txt">Overlay Pack</a>
-                <hr>
-              </ol>
+      <details class="game-card">
+        <summary>Bo3 Resources</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://airyz.xyz/categories/black-ops-iii/">Airyz's Resources</a></div>
+            <div class="link-row"><a href="https://airyz.xyz/p/boiii-for-editing/">Bo3 Guide for Demos</a></div>
+            <div class="link-row"><a href="https://airyz.xyz/p/t7-advanced-dolly/">T7 Advanced Dolly Cams</a></div>
+            <div class="link-row"><a href="https://airyz.xyz/p/bo3-tool/">Bo3 Tool</a></div>
+            <div class="link-row">
+              <a href="https://youtu.be/RThmDc8gbzY">How to record Bo3</a>
+              <span class="badge badge-tutorial">Tutorial</span>
             </div>
-          </details>
-
-          <!-- ========== COMMANDS SECTION (moved inside Gaming) ========== -->
-          <details>
-            <summary>Commands</summary>
-            <div class="details-content">
-              <ol>
-                <hr>
-
-                <!-- Bo2 Commands -->
-                <details>
-                  <summary>Bo2</summary>
-                  <div class="details-content">
-                    <table class="resource-table">
-                      <tr><td width="2%"><b>Main Commands</b></td></tr>
-                      <tr>
-                        <td>
-                          <b>cg_Fov #</b>  // Fov<br>
-                          <b>t6gr_Fps #</b>  // fps<br>
-                          <b>T6gr_stop</b><br>
-                          <b>T6gr_set_end</b><br><br>
-                          <hr>
-                          I won't be discussing all the config commands here is a tutorial for that "<a href="https://www.youtube.com/watch?v=Xb1tTqCOwPw&t=95s">Airyz T6gr Streams</a>"  // <a href="http://gmzorz.com/bo2dvars.html">all dvars</a><br>
-                          <hr>
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                </details>
-
-                <!-- CodMVM Commands -->
-                <details>
-                  <summary>CodMVM Commands (Anything with the <a href="https://codmvm.com/launcher">Launcher</a>)</summary>
-                  <div class="details-content">
-                    <table class="resource-table">
-                      <tr><th><u>Main Commands</u></th><th><u>Recording Your own demos</u></th></tr>
-                      <tr>
-                        <td>
-                          <b>CG_Draw2d 0</b>  // Removes hud<br>
-                          <b>CL_AviDemo ( input FPS )</b> // Records just default layer<br>
-                          <b>MVM_Streams_FPS ( input fps )</b> // Records everything ( Depth, GS etc )<br>
-                          <b>CG_Fov ( in put fov )</b>  // Changes Field of view<br>
-                          <b>Exec ( Name )</b>   // Executes CFG / Config<br>
-                          <b>Timescale ( # )</b>  // Speed of clip aka timescale
-                        </td>
-                        <td>
-                          <b>Devmap ( name of map )</b> // opens up a map to record clips<br>
-                          <b>Record ( Name )</b> // Starts the record for the demo<br>
-                          StopRecord<br>
-                          <b>Give ( <a href="https://www.cod4central.com/cod4-weapons-chart.php">Weapon</a> )</b><br>
-                          <b>G_Gametype</b><br>
-                          <b>scr_war_playerrespawndelay 100</b><br>
-                          <b>SV_Fps #</b>
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                </details>
-
-                <!-- HLAE (CS:GO) -->
-                <details>
-                  <summary>HLAE (CS:GO)</summary>
-                  <div class="details-content">
-                    <table class="resource-table">
-                      <tr align="left">
-                        <td width="2%">
-                          <b>Main Commands</b> <hr>
-                          <b>CL_drawhud 0</b>  // Removes Scope<br>
-                          <b>Crossair 0</b> // Removes Crosshair<br>
-                          <b>cl_drawhud_force_deathnotices -1</b> // Removes Kill Feed<br>
-                          <b>cl_draw_only_deathnotices 1</b>  // Removes hud<br>
-                          <b>Mirv_Fov</b> // changes fov<br>
-                          <b>Demo_gototick ( # )</b><br>
-                          <b>Host_framerate ( # )</b><br>
-                          <b>Exec afx/updateworkaround</b><br>
-                          <b>Mirv_streams add normal ( Name )</b><br>
-                          <b>Mirv_streams edit Name Settings Streams</b><br>
-                          <b>Mirv_streams record start</b><br>
-                          <b>Mirv_streams record end</b><br>
-                          <hr>
-                          mirv_streams settings add ffmpeg Streams "-c:v libx264 -preset ultrafast -crf 5 {QUOTE}{AFX_STREAM_PATH}\video.mp4{QUOTE}"
-                          <hr>
-                          <b>Creates mp4 format for streams</b>
-                          <hr>
-                          <b>Mirv_campath draw enabled 1</b><br>
-                          <b>Mirv_streams settings print</b><br>
-                          <b>Mirv_campath enable 1</b><br>
-                          <b>Mirv_campath add</b><br>
-                          <b>Mirv_campath print</b><br>
-                          <b>Mirv_input camera</b><br>
-                          <b>Mirv_campath select</b><br>
-                          <b>Mirv_campath start</b><br>
-                          <b>Mivr_campath end</b><br>
-                          <hr>
-                          <a href="https://youtu.be/8cpIzNP895A">My Tutorial</a> / <a href="https://www.youtube.com/playlist?list=PLK0aOCQylu_WGow_HBoIsNZ4xi9vq4bca">Alan Gaming Tutorials</a> (useful tutorials are #60, #66, #52)
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                </details>
-              </ol>
+            <div class="link-row">
+              <a href="https://youtu.be/l08k6rc6qa4">BOIII editing tutorial</a>
+              <span class="badge badge-tutorial">Tutorial</span>
             </div>
-          </details>
+          </div>
+        </div>
+      </details>
 
-        </ol>
-      </div>
-    </details>
+      <details class="game-card">
+        <summary>CS:GO Resources</summary>
+        <div class="game-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.advancedfx.org/download/">HLAE</a></div>
+            <div class="link-row"><a href="https://developer.valvesoftware.com/wiki/List_of_Counter-Strike:_Global_Offensive_console_commands_and_variables">Cvars & Commands</a></div>
+            <div class="link-row"><a href="https://github.com/advancedfx/advancedfx/issues/199">Recording Demos</a></div>
+            <div class="link-row"><a href="https://totalcsgo.com/commands">Command List</a></div>
+            <div class="link-row"><a href="https://github.com/advancedfx/advancedfx/wiki/Other-software">Related Software</a></div>
+            <div class="link-row"><a href="https://github.com/advancedfx/advancedfx/wiki/Source%3ACommands">Source Commands</a></div>
+            <div class="link-row"><a href="https://github.com/advancedfx/advancedfx/wiki/Tutorials">Tutorials</a></div>
+            <div class="link-row"><a href="https://github.com/advancedfx/advancedfx/wiki/GoldSrc%3ACommands">GoldSrc Commands</a></div>
+          </div>
+        </div>
+      </details>
 
-    <!-- ========== REMAINING SECTIONS (outside Gaming, same as original) ========== -->
+    </div>
 
-    <!-- Recording Software -->
-    <details>
-      <summary>Recording Software</summary>
-      <div class="details-content">
-        <ol>
-          <a href="https://fraps.com/">Fraps</a><br>
-          <a href="https://exkode.com/dxtory-features-en.html">Dxtory</a><br>
-          <a href="https://obsproject.com/">OBS</a>
-        </ol>
-      </div>
-    </details>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- COMMANDS                                                           -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="gaming-commands"><i class="fas fa-terminal"></i> Game Commands</h2>
+    <div class="game-grid">
 
-    <!-- PDF's -->
-    <details>
-      <summary>Pdf's ( idk how good they are but oh well )</summary>
-      <div class="details-content">
-        <ol>
+      <details class="game-card">
+        <summary>Bo2 Commands</summary>
+        <div class="game-body">
+          <p><b>cg_Fov #</b> // Fov</p>
+          <p><b>t6gr_Fps #</b> // fps</p>
+          <p><b>T6gr_stop</b></p>
+          <p><b>T6gr_set_end</b></p>
           <hr>
-          <a href="https://fotozcech.cz/wp-content/uploads/2015/11/scriptui-2-8.pdf">ScriptUI-2.8</a><br>
-          <a href="https://helpx.adobe.com/pdf/after_effects_reference.pdf">After EFfects</a>
+          <p style="font-size:0.85rem; color:#666;">I won't be discussing all the config commands here is a tutorial for that "<a href="https://www.youtube.com/watch?v=Xb1tTqCOwPw&t=95s">Airyz T6gr Streams</a>" // <a href="http://gmzorz.com/bo2dvars.html">all dvars</a></p>
+        </div>
+      </details>
+
+      <details class="game-card">
+        <summary>CodMVM Commands</summary>
+        <div class="game-body">
+          <h4 class="col-title">Main Commands</h4>
+          <p><b>CG_Draw2d 0</b> // Removes hud</p>
+          <p><b>CL_AviDemo ( input FPS )</b> // Records just default layer</p>
+          <p><b>MVM_Streams_FPS ( input fps )</b> // Records everything</p>
+          <p><b>CG_Fov ( in put fov )</b> // Changes Field of view</p>
+          <p><b>Exec ( Name )</b> // Executes CFG / Config</p>
+          <p><b>Timescale ( # )</b> // Speed of clip aka timescale</p>
+
+          <h4 class="col-title" style="margin-top:16px;">Recording Your own demos</h4>
+          <p><b>Devmap ( name of map )</b> // opens up a map to record clips</p>
+          <p><b>Record ( Name )</b> // Starts the record for the demo</p>
+          <p><b>StopRecord</b></p>
+          <p><b>Give ( <a href="https://www.cod4central.com/cod4-weapons-chart.php">Weapon</a> )</b></p>
+          <p><b>G_Gametype</b></p>
+          <p><b>scr_war_playerrespawndelay 100</b></p>
+          <p><b>SV_Fps #</b></p>
+        </div>
+      </details>
+
+      <details class="game-card full-width">
+        <summary>HLAE (CS:GO) Commands</summary>
+        <div class="game-body">
+          <div style="columns: 2; column-gap: 30px;">
+            <p style="break-inside:avoid;"><b>CL_drawhud 0</b> // Removes Scope</p>
+            <p style="break-inside:avoid;"><b>Crossair 0</b> // Removes Crosshair</p>
+            <p style="break-inside:avoid;"><b>cl_drawhud_force_deathnotices -1</b> // Removes Kill Feed</p>
+            <p style="break-inside:avoid;"><b>cl_draw_only_deathnotices 1</b> // Removes hud</p>
+            <p style="break-inside:avoid;"><b>Mirv_Fov</b> // changes fov</p>
+            <p style="break-inside:avoid;"><b>Demo_gototick ( # )</b></p>
+            <p style="break-inside:avoid;"><b>Host_framerate ( # )</b></p>
+            <p style="break-inside:avoid;"><b>Exec afx/updateworkaround</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_streams add normal ( Name )</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_streams edit Name Settings Streams</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_streams record start</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_streams record end</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath draw enabled 1</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_streams settings print</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath enable 1</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath add</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath print</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_input camera</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath select</b></p>
+            <p style="break-inside:avoid;"><b>Mirv_campath start</b></p>
+            <p style="break-inside:avoid;"><b>Mivr_campath end</b></p>
+          </div>
           <hr>
-        </ol>
-      </div>
-    </details>
+          <p><code style="background:#f4f4f4; padding:8px; border-radius:4px; font-size:0.85rem; display:block; margin-bottom:10px;">mirv_streams settings add ffmpeg Streams "-c:v libx264 -preset ultrafast -crf 5 {QUOTE}{AFX_STREAM_PATH}\video.mp4{QUOTE}"</code></p>
+          <p><a href="https://youtu.be/8cpIzNP895A">My Tutorial</a> / <a href="https://www.youtube.com/playlist?list=PLK0aOCQylu_WGow_HBoIsNZ4xi9vq4bca">Alan Gaming Tutorials</a> (useful tutorials are #60, #66, #52)</p>
+        </div>
+      </details>
 
-    <!-- Playlist -->
-    <details>
-      <summary>Playlist</summary>
-      <div class="details-content">
-        <ol>
-          <details>
-            <summary>Favorite Playlist</summary>
-            <div class="details-content">
-              <ol>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhEf92XQ_YrgJTFyMLQLiM1">Main</a><br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgEnquD2NSwfQ4ER4gjl1V5">Cod</a> ( outdated asf )<br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhWhylgP2YVHnC_YIl65hrj">Minecraft</a><br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhFzmgJTPY1CRFFfCXkp788">CS:GO</a><br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgWRENIEwAgM3tncf4PwNdu">Rocket League</a><br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjKICNeC5I5JoLi-lBvuTiD">Apex</a><br>
-                <a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgmDpWNPNAwTxtUUO-b1JGL">Twice</a><br><br>
-              </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SOFTWARE & CODECS                                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="software"><i class="fas fa-video"></i> Software & Codecs</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Recording Software</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://fraps.com/">Fraps</a></div>
+            <div class="link-row"><a href="https://exkode.com/dxtory-features-en.html">Dxtory</a></div>
+            <div class="link-row"><a href="https://obsproject.com/">OBS</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Codec Packs</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://codecguide.com/links.htm">Codec Guide: Links</a></div>
+            <div class="link-row"><a href="https://codecguide.com/download_k-lite_codec_pack_mega.htm">K-Lite Mega Codec Pack</a></div>
+            <div class="link-row"><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Video Processing Card -->
+      <div class="card">
+        <div class="card-header">Video Processing</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://handbrake.fr/" target="_blank">HandBrake (Compression)</a></div>
+            <div class="link-row">
+              <a href="https://nmkd.itch.io/flowframes" target="_blank">Flowframes</a>
+              <span class="badge badge-ai">AI</span>
             </div>
-          </details>
-          <a href="https://youtube.com/playlist?list=PLEwLXCYh3ZziKzXRdvqu9Ppd49JVcTwCw">Useful Playlist</a>
-        </ol>
+            <p style="color: #666; font-size: 0.75rem; margin-top: 6px; line-height: 1.4;">Flowframes uses AI to smoothly interpolate video frames (great for making 60fps clips look like smooth slow-mo).</p>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <!-- Downloads -->
-    <details>
-      <summary>Downloads</summary>
-      <div class="details-content">
-        <ol>
-          <a href="https://prodesigntools.com/tag/cc+ddl">Previous After Effects Versions</a> (<a href="https://www.youtube.com/watch?v=UpsTroy64JM">Video</a>)<br>
-          <a href="https://payhip.com/b/NkwK">Romar Overlay & Sounds Pack</a> <b>(FREE)</b>
-        </ol>
+      <div class="card">
+        <div class="card-header">Other Tools</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://reshade.me/">Reshade</a></div>
+            <div class="link-row"><a href="resources/FREE OVERLAYSFX PACK 2500 OVERLAYS.txt">Overlay Pack (2500 Overlays)</a></div>
+            <div class="link-row">
+              <a href="https://runwayml.com/">Runway</a>
+              <span class="badge badge-ai">AI</span>
+            </div>
+            <div class="link-row"><a href="https://www.google.com/earth/studio/">Google Earth Studio</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details>
-      <summary>Media Downloaders</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://ffmpeg.org/">FFmpeg</a></li>
-          <li><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></li>
-          <li><a href="https://github.com/o7q/MediaDownloader">o7q/MediaDownloader</a></li>
-          <li><a href="https://github.com/blackjack4494/yt-dlc">yt-dlc</a></li>
-        </ol>
+      <!-- Reference Docs Card -->
+      <div class="card">
+        <div class="card-header">Reference Docs</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row">
+              <button class="link-btn" id="openAEModal">After Effects Shortcut Doc</button>
+            </div>
+            <div class="link-row"><a href="https://fotozcech.cz/wp-content/uploads/2015/11/scriptui-2-8.pdf">ScriptUI-2.8</a></div>
+            <div class="link-row"><a href="https://helpx.adobe.com/pdf/after_effects_reference.pdf">After Effects Reference</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details>
-      <summary>Media Converters</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://ffmpeg.org/">FFmpeg</a></li>
-          <li><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></li>
-          <li><a href="resources/Krummys-ProRec.zip">Kruumy's BetterProRec</a></li>
-          <li><a href="https://www.shutterencoder.com/">Shutter Encoder</a></li>
-          <li><a href="https://sourceforge.net/projects/vdfiltermod/">Virtual Dub</a></li>
-        </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- PLAYLISTS & DOWNLOADS                                              -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="downloads"><i class="fas fa-download"></i> Playlists, Downloads & Media</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Favorite Playlists</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhEf92XQ_YrgJTFyMLQLiM1">Main</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgEnquD2NSwfQ4ER4gjl1V5">Cod (outdated asf)</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhWhylgP2YVHnC_YIl65hrj">Minecraft</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzhFzmgJTPY1CRFFfCXkp788">CS:GO</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgWRENIEwAgM3tncf4PwNdu">Rocket League</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzjKICNeC5I5JoLi-lBvuTiD">Apex</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLEwLXCYh3ZzgmDpWNPNAwTxtUUO-b1JGL">Twice</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <a href="aeshortcut.html">After Effects Shortcut Document</a><br>
-    <a href="https://runwayml.com/">Runway</a> <b>(AI)</b><br>
-    <a href="https://www.google.com/earth/studio/">Google Earth Studio</a> <b>(Cinema System of the world)</b>
+      <div class="card">
+        <div class="card-header">Downloads</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row">
+              <a href="https://prodesigntools.com/tag/cc+ddl">Previous After Effects Versions</a>
+              <a href="https://www.youtube.com/watch?v=UpsTroy64JM" class="badge badge-video" target="_blank">Video</a>
+            </div>
+            <div class="link-row">
+              <a href="https://payhip.com/b/NkwK">Romar Overlay & Sounds Pack</a>
+              <span class="badge badge-free">FREE</span>
+            </div>
+            <div class="link-row"><a href="https://youtube.com/playlist?list=PLEwLXCYh3ZziKzXRdvqu9Ppd49JVcTwCw">Useful Playlist</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Media Downloaders</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://ffmpeg.org/">FFmpeg</a></div>
+            <div class="link-row"><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></div>
+            <div class="link-row"><a href="https://github.com/o7q/MediaDownloader">o7q/MediaDownloader</a></div>
+            <div class="link-row"><a href="https://github.com/blackjack4494/yt-dlc">yt-dlc</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Media Converters</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://ffmpeg.org/">FFmpeg</a></div>
+            <div class="link-row"><a href="https://github.com/onionware-github/OnionMedia">OnionMedia</a></div>
+            <div class="link-row"><a href="resources/Krummys-ProRec.zip">Kruumy's BetterProRec</a></div>
+            <div class="link-row"><a href="https://www.shutterencoder.com/">Shutter Encoder</a></div>
+            <div class="link-row"><a href="https://sourceforge.net/projects/vdfiltermod/">Virtual Dub</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- AE SHORTCUTS MODAL                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="aeShortcutsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">After Effects Shortcuts</h2>
+        <button class="modal-close" id="closeAEModal">&times;</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="shortcuts-grid">
+          <!-- COLUMN 1: TRANSFORM -->
+          <div class="shortcut-table-wrapper">
+            <h3>Transform Properties</h3>
+            <table class="resource-table">
+              <thead>
+                <tr><th>Action</th><th>Shortcut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Scale</td><td><kbd>S</kbd></td></tr>
+                <tr><td>Position</td><td><kbd>P</kbd></td></tr>
+                <tr><td>Opacity</td><td><kbd>T</kbd></td></tr>
+                <tr><td>Rotation</td><td><kbd>R</kbd></td></tr>
+                <tr><td>Anchor Point</td><td><kbd>A</kbd></td></tr>
+                <tr><td>Center Anchor</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Home</kbd></td></tr>
+              </tbody>
+            </table>
+
+            <h3 style="margin-top: 1.5rem;">Extra Info</h3>
+            <table class="resource-table">
+              <thead>
+                <tr><th>Action</th><th>Shortcut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Create Light</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td></tr>
+                <tr><td>Create Camera</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td></tr>
+                <tr><td>Create Null</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd></td></tr>
+                <tr><td>Recent Effect</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd></td></tr>
+                <tr><td>Remove Effects</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td></tr>
+                <tr><td>Open Console</td><td><kbd>Ctrl</kbd>+<kbd>F12</kbd></td></tr>
+                <tr><td>FX Console</td><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- COLUMN 2: BASICS (Part 1) -->
+          <div class="shortcut-table-wrapper">
+            <h3>Basics</h3>
+            <table class="resource-table">
+              <thead>
+                <tr><th>Action</th><th>Shortcut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Time Remap</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td></tr>
+                <tr><td>Cut / Split</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td></tr>
+                <tr><td>Duplicate</td><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+                <tr><td>Undo</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+                <tr><td>Redo</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+                <tr><td>Import</td><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+                <tr><td>Waveforms</td><td>Double Click <kbd>L</kbd></td></tr>
+                <tr><td>Markers</td><td><kbd>*</kbd> (Numpad)</td></tr>
+                <tr><td>Text Tool</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td></tr>
+                <tr><td>Adj. Layers</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- COLUMN 3: BASICS (Part 2) -->
+          <div class="shortcut-table-wrapper">
+            <h3>File & Project</h3>
+            <table class="resource-table">
+              <thead>
+                <tr><th>Action</th><th>Shortcut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Create Solids</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+                <tr><td>Render Queue</td><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td></tr>
+                <tr><td>Save Project</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
+                <tr><td>Save New File</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
+                <tr><td>Enlarge Tabs</td><td><kbd>`</kbd> (Tilde)</td></tr>
+                <tr><td>New Comp</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></td></tr>
+                <tr><td>Preview (No Audio)</td><td><kbd>.</kbd> (Numpad)</td></tr>
+                <tr><td>Pre-comp</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top: 15px; font-size: 0.75rem; color: #888; font-weight: 600;">Created 1/25/2023</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Toggle main mobile menu (hamburger icon)
+    // Mobile Nav Toggles
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.right-nav .menu');
+    if(menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
 
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-
-    // Mobile dropdown toggle script
     const dropdowns = document.querySelectorAll('.right-nav .dropdown > a');
-    
     dropdowns.forEach(dropdown => {
       dropdown.addEventListener('click', (e) => {
-        // Only run this JS handling if we are on a mobile screen width
         if (window.innerWidth <= 768) {
           e.preventDefault();
           const subMenu = dropdown.nextElementSibling;
@@ -808,6 +1272,54 @@
           }
         }
       });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          const yOffset = -130; // offset for sticky nav + main nav
+          const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({top: y, behavior: 'smooth'});
+
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        }
+      });
+    });
+
+    // ─── MODAL LOGIC FOR AE SHORTCUTS ───
+    const aeModal = document.getElementById('aeShortcutsModal');
+    const openBtn = document.getElementById('openAEModal');
+    const closeBtn = document.getElementById('closeAEModal');
+
+    openBtn.addEventListener('click', () => {
+      aeModal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+
+    closeBtn.addEventListener('click', () => {
+      aeModal.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Close when clicking outside the modal content
+    aeModal.addEventListener('click', (e) => {
+      if (e.target === aeModal) {
+        aeModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && aeModal.classList.contains('active')) {
+        aeModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
     });
   </script>
 </body>

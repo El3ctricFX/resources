@@ -8,153 +8,229 @@
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5402/5402751.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-      <!-- Open Graph / Social Media Embed Tags -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <meta property="og:title" content="Sound Design Resources – SFX, game sounds, audio formats" />
   <meta property="og:description" content="Free sound effects from BBC, Freesound, Epidemic Sound, plus gaming SFX packs and a guide to audio formats." />
   <meta property="og:image" content="https://resourcess.pages.dev/Assets/Prod/sound.png" />
   <meta property="og:url" content="https://resourcess.pages.dev/Pages/Production/sounddesign" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Resources" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resources — Free tools & guides" />
-  <meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
-  <meta name="twitter:image" content="https://resourcess.pages.dev/Assets/Prod/sound.png" />
 
   <style>
-    /* override centering from main.css */
+    /* ─── Page Override ─────────────────────────────────────────────────── */
     .main-content {
       display: block !important;
       text-align: left !important;
       align-items: unset !important;
       justify-content: unset !important;
-      padding: 30px 40px 60px 40px !important;
-      max-width: 1300px;
-      margin: 0 auto;
-      width: 100%;
+      padding: 0 !important;
+      max-width: 100%;
+      margin: 0 !important;
+      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
     }
 
+    /* ─── Header Area (Left Aligned) ────────────────────────────────────── */
+    .page-header {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      padding: 40px 40px;
+    }
+    .header-inner {
+      max-width: 100%;
+      margin: 0;
+    }
     .back-link {
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .back-link a {
-      color: #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #888;
       text-decoration: none;
-      font-weight: 500;
-      border: 1px solid #000;
-      padding: 6px 14px;
-      border-radius: 30px;
-      transition: 0.2s;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
     }
-    .back-link a:hover {
-      background: #000;
-      color: #fff;
+    .back-link:hover { color: #000; }
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .page-subtitle {
+      color: #666;
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.6;
     }
 
-    /* details styling with changing arrow */
-    details {
+    /* ─── Navigation Bar (Left Aligned) ─────────────────────────────────── */
+    .nav-bar {
       background: #fff;
-      margin-bottom: 1.5rem;
-      border: 2px solid #000;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.05);
-      overflow: hidden;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 40px;
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
-    summary {
-      font-weight: 700;
-      font-size: 1.3rem;
-      padding: 0.9rem 1.5rem;
-      background: #fafafc;
-      cursor: pointer;
-      list-style: none;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
+    .nav-inner {
+      max-width: 100%;
+      margin: 0;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
     }
-    summary::-webkit-details-marker { display: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
 
-    /* 1. Reset standard arrows for ALL categories (1st, 2nd, 3rd+ row) */
-    details summary::before {
-      content: "▶" !important; 
-      display: inline-block;
-      transition: transform 0.2s ease;
-      transform: rotate(0deg); /* Sideways when closed */
+    .nav-link {
+      color: #666;
+      text-decoration: none;
       font-size: 0.85rem;
-      margin-right: 12px;
+      font-weight: 600;
+      padding: 16px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #111;
+      border-bottom-color: #111;
     }
 
-    /* 2. Rotate ONLY the active arrow when its specific container is opened */
-    details[open] > summary::before {
-      content: "▶" !important; 
-      transform: rotate(90deg) !important; /* Points down when open */
+    /* ─── Main Container (Left Aligned, Wide) ───────────────────────────── */
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 30px 40px 80px;
     }
 
-    details[open] summary {
-      border-bottom-color: #000;
+    /* ─── Section Blocks ────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .section-title i { color: #888; font-size: 1.2rem; }
+
+    /* ─── Game Cards Grid ───────────────────────────────────────────────── */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Static Cards */
+    .card {
       background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .details-content {
-      padding: 1.2rem 1.8rem;
-      background: #fff;
+    .card-header {
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111;
+      background: #fafafa;
+      border-bottom: 1px solid #eaeaea;
     }
-
-    .details-content details {
-      margin: 0.8rem 0;
-      border-width: 1.5px;
-    }
-    .details-content details summary {
-      font-size: 1.1rem;
-      padding: 0.6rem 1.2rem;
-      background: #f9f9ff;
-    }
-
-    /* Dropdown smooth animation */
-    details[open] > .details-content {
-      animation: slideDown 0.25s ease-out;
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
     }
 
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ─── Link Lists ────────────────────────────────────────────────────── */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .link-row > a:first-child {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .link-row > a:first-child:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    .link-list > a {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .link-list > a:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* ─── Badges ────────────────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none !important;
+      transition: opacity 0.2s;
+    }
+    .badge-free { background: #dcfce7; color: #166534; }
 
     hr {
-      margin: 1rem 0;
       border: none;
       height: 1px;
-      background: #ddd;
+      background: #eaeaea;
+      margin: 16px 0;
     }
 
-    /* Fix top-left logo link layout breaks */
-    .logo a {
-      text-decoration: none !important;
-      color: inherit !important;
-      display: inline-block !important;
-      font-weight: inherit !important;
-    }
-
-    /* Aesthetic Adjustment: Sharp Edges */
-    details, 
-    summary, 
-    .back-link a {
-      border-radius: 0px !important; 
-      box-shadow: 4px 4px 0 rgba(0,0,0,1);
-    }
+    .topnav { display: none; }
 
     @media (max-width: 768px) {
-      .main-content { padding: 20px 16px !important; }
-      .details-content { padding: 1rem; }
+      .page-header, .nav-bar, .container { padding-left: 20px; padding-right: 20px; }
+      .page-title { font-size: 2rem; }
+      .game-grid { grid-template-columns: 1fr; }
+      .nav-inner { gap: 15px; }
+      .nav-link { font-size: 0.8rem; }
     }
   </style>
 </head>
-
 <body>
-<nav class="nav">
+
+  <nav class="nav">
     <div class="left-nav">
       <h1 class="logo"><a href="../../index.html" style="text-decoration: none; color: inherit;">Resources</a></h1>
     </div>
@@ -197,72 +273,146 @@
           </ul>
         </li>
 
-       <li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
+        <li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
 
         <li><a href="https://worship.pages.dev/" class="jesus"><i class="fa-solid fa-cross"></i> Jesus <i class="fa-solid fa-cross"></i></a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="main-content">
-    <div class="back-link"><a href="../../index.html">← Back to Resources</a></div>
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="back-link">← Back to Resources</a>
+      <h1 class="page-title">Sound Design Resources</h1>
+      <p class="page-subtitle">Free sound effects, gaming SFX packs, audio libraries, and format guides.</p>
+    </div>
+  </header>
 
-    <h2>Sound Design Resources</h2>
+  <!-- Navigation Bar -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="#general-sfx" class="nav-link active">General SFX</a>
+      <a href="#gaming-sfx" class="nav-link">Gaming Sound Effects</a>
+      <a href="#audio-formats" class="nav-link">Audio Formats</a>
+    </div>
+  </div>
 
-    <details>
-      <summary>Sound Effects</summary>
-      <div class="details-content">
-        <ol>
-          <li><a href="https://sound-effects.bbcrewind.co.uk/">BBC Sounds</a></li>
-          <li><a href="https://freesound.org/">Freesound</a></li>
-          <li><a href="https://www.epidemicsound.com/music/featured/">Epidemic Sounds</a></li>
-          <li><a href="https://soundraw.io/">SounDraw</a></li>
-          <li><a href="https://www.sounds-resource.com/">Sounds-Resources</a></li>
-        </ol>
+  <main class="container">
+
+    <!-- GENERAL SFX -->
+    <h2 class="section-title" id="general-sfx"><i class="fas fa-volume-up"></i> General Sound Effects</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Audio Libraries</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://sound-effects.bbcrewind.co.uk/" target="_blank">BBC Sounds</a></div>
+            <div class="link-row"><a href="https://freesound.org/" target="_blank">Freesound</a></div>
+            <div class="link-row"><a href="https://www.sounds-resource.com/" target="_blank">Sounds-Resources</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <details>
-      <summary>Gaming Sound Effects</summary>
-      <div class="details-content">
-        <ol>
-          <hr>
-          <li><a href="http://bit.ly/SFX_fortnite">FN & More</a></li>
-          <li><a href="http://bit.ly/2DqMFMc">Bo2</a></li>
-          <li><a href="http://bit.ly/2DqMFMc">Minecraft</a></li>
-          <li><a href="http://bit.ly/2Fk3zxz">CS:GO</a></li>
-          <hr>
-          <p>If you need sounds that are not listed here go look at #Tiplist in <a href="https://discord.gg/t3c">T3C</a></p>
-          <hr>
-        </ol>
+      <div class="card">
+        <div class="card-header">Music & Royalty Free</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.epidemicsound.com/music/featured/" target="_blank">Epidemic Sounds</a></div>
+            <div class="link-row"><a href="https://soundraw.io/" target="_blank">Soundraw (AI)</a></div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <a href="https://www.lalal.ai/blog/difference-between-audio-formats-mp3-flac-wav-aiff-m4a-ogg/#:~:text=Since%20OGG%20is%20a%20lossy,quality%20and%20file%20size%20alike.">Different Audio Formats</a>
-    <hr>
+    </div>
+
+    <!-- GAMING SFX -->
+    <h2 class="section-title" id="gaming-sfx"><i class="fas fa-gamepad"></i> Gaming Sound Effects</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Game SFX Packs</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="http://bit.ly/SFX_fortnite" target="_blank">Fortnite & More</a></div>
+            <div class="link-row"><a href="http://bit.ly/2DqMFMc" target="_blank">Black Ops 2</a></div>
+            <div class="link-row"><a href="http://bit.ly/2DqMFMc" target="_blank">Minecraft</a></div>
+            <div class="link-row"><a href="http://bit.ly/2Fk3zxz" target="_blank">CS:GO</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Community & Requests</div>
+        <div class="card-body">
+          <p style="color: #666; font-size: 0.88rem; line-height: 1.5; margin-bottom: 12px;">
+            If you need sounds that are not listed here, go look at the <b>#Tiplist</b> channel in the T3C Discord server.
+          </p>
+          <div class="link-list">
+            <div class="link-row"><a href="https://discord.gg/t3c" target="_blank">Join T3C Discord</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AUDIO FORMATS -->
+    <h2 class="section-title" id="audio-formats"><i class="fas fa-file-audio"></i> Audio Formats</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Guides & Reading</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row">
+              <a href="https://www.lalal.ai/blog/difference-between-audio-formats-mp3-flac-wav-aiff-m4a-ogg/#:~:text=Since%20OGG%20is%20a%20lossy,quality%20and%20file%20size%20alike." target="_blank">Difference Between Audio Formats (MP3, FLAC, WAV, etc.)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </main>
+
   <script>
-    // Toggle main mobile menu (hamburger icon)
+    // Mobile Nav Toggles
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.right-nav .menu');
+    if(menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
 
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-
-    // Mobile dropdown toggle script
     const dropdowns = document.querySelectorAll('.right-nav .dropdown > a');
-    
     dropdowns.forEach(dropdown => {
       dropdown.addEventListener('click', (e) => {
-        // Only run this JS handling if we are on a mobile screen width
         if (window.innerWidth <= 768) {
           e.preventDefault();
           const subMenu = dropdown.nextElementSibling;
           if (subMenu) {
             subMenu.classList.toggle('mobile-open');
           }
+        }
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          const yOffset = -130; // offset for sticky nav + main nav
+          const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({top: y, behavior: 'smooth'});
+
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
         }
       });
     });

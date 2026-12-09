@@ -8,153 +8,225 @@
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5402/5402751.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-       <!-- Open Graph / Social Media Embed Tags -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <meta property="og:title" content="Useful Resources – IT, security, media, and learning" />
   <meta property="og:description" content="Educational blogs, YouTube channels, OSINT tools, IT certificates, and tech documentaries. For tinkerers, students, and privacy advocates." />
   <meta property="og:image" content="https://resourcess.pages.dev/Assets/Tech/useful.png" />
   <meta property="og:url" content="https://resourcess.pages.dev/Pages/Tech%20stuff/useful-resources" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Resources" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resources — Free tools & guides" />
-  <meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
-  <meta name="twitter:image" content="https://resourcess.pages.dev/Assets/Tech/useful.png" />
 
   <style>
-    /* override centering from main.css */
+    /* ─── Page Override ─────────────────────────────────────────────────── */
     .main-content {
       display: block !important;
       text-align: left !important;
       align-items: unset !important;
       justify-content: unset !important;
-      padding: 30px 40px 60px 40px !important;
-      max-width: 1300px;
-      margin: 0 auto;
-      width: 100%;
+      padding: 0 !important;
+      max-width: 100%;
+      margin: 0 !important;
+      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
     }
 
+    /* ─── Header Area (Left Aligned) ────────────────────────────────────── */
+    .page-header {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      padding: 40px 40px;
+    }
+    .header-inner {
+      max-width: 100%;
+      margin: 0;
+    }
     .back-link {
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .back-link a {
-      color: #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #888;
       text-decoration: none;
-      font-weight: 500;
-      border: 1px solid #000;
-      padding: 6px 14px;
-      border-radius: 30px;
-      transition: 0.2s;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
     }
-    .back-link a:hover {
-      background: #000;
-      color: #fff;
+    .back-link:hover { color: #000; }
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .page-subtitle {
+      color: #666;
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.6;
     }
 
-    /* details styling with changing arrow */
-    details {
+    /* ─── Navigation Bar (Left Aligned) ─────────────────────────────────── */
+    .nav-bar {
       background: #fff;
-      margin-bottom: 1.5rem;
-      border: 2px solid #000;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.05);
-      overflow: hidden;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 40px;
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
-    summary {
-      font-weight: 700;
-      font-size: 1.3rem;
-      padding: 0.9rem 1.5rem;
-      background: #fafafc;
-      cursor: pointer;
-      list-style: none;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
+    .nav-inner {
+      max-width: 100%;
+      margin: 0;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
     }
-    summary::-webkit-details-marker { display: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
 
-    /* 1. Reset standard arrows for ALL categories */
-    details summary::before {
-      content: "▶" !important; 
-      display: inline-block;
-      transition: transform 0.2s ease;
-      transform: rotate(0deg); /* Sideways when closed */
+    .nav-link {
+      color: #666;
+      text-decoration: none;
       font-size: 0.85rem;
-      margin-right: 12px;
+      font-weight: 600;
+      padding: 16px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #111;
+      border-bottom-color: #111;
     }
 
-    /* 2. Rotate ONLY the active arrow when its specific container is opened */
-    details[open] > summary::before {
-      content: "▶" !important; 
-      transform: rotate(90deg) !important; /* Points down when open */
+    /* ─── Main Container (Left Aligned, Wide) ───────────────────────────── */
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 30px 40px 80px;
     }
 
-    details[open] summary {
-      border-bottom-color: #000;
+    /* ─── Section Blocks ────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .section-title i { color: #888; font-size: 1.2rem; }
+
+    /* ─── Cards Grid ────────────────────────────────────────────────────── */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Static Cards */
+    .card {
       background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .details-content {
-      padding: 1.2rem 1.8rem;
-      background: #fff;
+    .card-header {
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111;
+      background: #fafafa;
+      border-bottom: 1px solid #eaeaea;
     }
-
-    .details-content details {
-      margin: 0.8rem 0;
-      border-width: 1.5px;
-    }
-    .details-content details summary {
-      font-size: 1.1rem;
-      padding: 0.6rem 1.2rem;
-      background: #f9f9ff;
-    }
-
-    /* Dropdown smooth animation */
-    details[open] > .details-content {
-      animation: slideDown 0.25s ease-out;
+    .card-body {
+      padding: 20px;
+      flex-grow: 1;
     }
 
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ─── Link Lists ────────────────────────────────────────────────────── */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .link-row > a:first-child {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .link-row > a:first-child:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    .link-list > a {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .link-list > a:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    /* ─── Notes & Warnings ──────────────────────────────────────────────── */
+    .info-text {
+      color: #666;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      line-height: 1.4;
+      padding-left: 8px;
+      border-left: 2px solid #ccc;
     }
 
     hr {
-      margin: 1rem 0;
       border: none;
       height: 1px;
-      background: #ddd;
+      background: #eaeaea;
+      margin: 16px 0;
     }
 
-    /* Fix top-left logo link layout breaks */
-    .logo a {
-      text-decoration: none !important;
-      color: inherit !important;
-      display: inline-block !important;
-      font-weight: inherit !important;
-    }
-
-    /* Aesthetic Adjustment: Sharp Edges */
-    details, 
-    summary, 
-    .back-link a {
-      border-radius: 0px !important; 
-      box-shadow: 4px 4px 0 rgba(0,0,0,1);
-    }
+    .topnav { display: none; }
 
     @media (max-width: 768px) {
-      .main-content { padding: 20px 16px !important; }
-      .details-content { padding: 1rem; }
+      .page-header, .nav-bar, .container { padding-left: 20px; padding-right: 20px; }
+      .page-title { font-size: 2rem; }
+      .game-grid { grid-template-columns: 1fr; }
+      .nav-inner { gap: 15px; }
+      .nav-link { font-size: 0.8rem; }
     }
   </style>
 </head>
-
 <body>
- <nav class="nav">
+
+  <nav class="nav">
     <div class="left-nav">
       <h1 class="logo"><a href="../../index.html" style="text-decoration: none; color: inherit;">Resources</a></h1>
     </div>
@@ -197,239 +269,272 @@
           </ul>
         </li>
 
-       <li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
+        <li><a href="../blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
 
         <li><a href="https://worship.pages.dev/" class="jesus"><i class="fa-solid fa-cross"></i> Jesus <i class="fa-solid fa-cross"></i></a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="main-content">
-    <div class="back-link"><a href="../../index.html">← Back to Resources</a></div>
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="back-link">← Back to Resources</a>
+      <h1 class="page-title">Useful Resources</h1>
+      <p class="page-subtitle">Educational blogs, YouTube channels, OSINT tools, IT certificates, and tech documentaries.</p>
+    </div>
+  </header>
 
-    <h2>Useful Resources</h2>
+  <!-- Navigation Bar -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="#media" class="nav-link active">Media</a>
+      <a href="#useful-sites" class="nav-link">Useful Sites</a>
+      <a href="#it-resources" class="nav-link">IT Resources</a>
+    </div>
+  </div>
 
-    <details>
-      <summary>Media</summary>
-      <div class="details-content">
-        
-        <details>
-          <summary>Blogs & Newsletters</summary>
-          <div class="details-content">
-            <p style="color: #666; margin-bottom: 1rem;"><strong>Note:</strong> Not listed in order. The main topics are digital rights or educational topics on technology.</p>
-            <ol>
-              <li><a href="https://www.ghostery.com/blog">Ghostery Blog</a></li>
-              <li><a href="https://www.ghostery.com/privacy-digest">Ghostery Digest</a></li>
-              <li><a href="https://www.wired.com/category/security/">Wired Security</a></li>
-              <li><a href="https://www.hackers-arise.com/">Hackers Arise</a></li>
-              <li><a href="https://www.eff.org/">Electronic Frontier Foundation</a></li>
-              <li><a href="https://proton.me/blog/privacy-news">Proton Privacy News</a></li>
-              <li><a href="https://proton.me/blog/privacy-guides">Proton Privacy Guides</a></li>
-              <li><a href="https://tuta.com/blog">Tuta</a></li>
-              <li><a href="https://www.nbtv.media/newsletter">NBTV Newsletter</a></li>
-              <li><a href="https://duckduckgo.com/newsletter">DuckDuckGo</a></li>
-              <li><a href="https://marcushutchins.com/blog/">Marcus Hutchins</a> (Wannacry hacker)</li>
-              <li><a href="https://mullvad.net/en/blog">Mullvad Blog</a></li>
-              <li><a href="https://restoreprivacy.com/news-reports/">RestorePrivacy Privacy and Security News</a></li>
-              <li><a href="https://alternativeto.net/news/all/">AlternativeTo News</a></li>
-              <li><a href="https://news.itsfoss.com/">It's Foss News</a></li>
-              <li><a href="https://bitwarden.com/blog/">Bitwarden Blog</a></li>
-              <li><a href="https://cybernews.com/">cybernews</a></li>
-              <li><a href="https://stallman.org/">Richard Stallman's Personal Site</a></li>
-            </ol>
+  <main class="container">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- MEDIA                                                              -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="media"><i class="fas fa-newspaper"></i> Media</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Blogs & Newsletters</div>
+        <div class="card-body">
+          <p class="info-text" style="margin-top:0; margin-bottom:12px;">Not listed in order. The main topics are digital rights or educational topics on technology.</p>
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.ghostery.com/blog" target="_blank">Ghostery Blog</a></div>
+            <div class="link-row"><a href="https://www.ghostery.com/privacy-digest" target="_blank">Ghostery Digest</a></div>
+            <div class="link-row"><a href="https://www.wired.com/category/security/" target="_blank">Wired Security</a></div>
+            <div class="link-row"><a href="https://www.hackers-arise.com/" target="_blank">Hackers Arise</a></div>
+            <div class="link-row"><a href="https://www.eff.org/" target="_blank">Electronic Frontier Foundation</a></div>
+            <div class="link-row"><a href="https://proton.me/blog/privacy-news" target="_blank">Proton Privacy News</a></div>
+            <div class="link-row"><a href="https://proton.me/blog/privacy-guides" target="_blank">Proton Privacy Guides</a></div>
+            <div class="link-row"><a href="https://tuta.com/blog" target="_blank">Tuta</a></div>
+            <div class="link-row"><a href="https://www.nbtv.media/newsletter" target="_blank">NBTV Newsletter</a></div>
+            <div class="link-row"><a href="https://duckduckgo.com/newsletter" target="_blank">DuckDuckGo</a></div>
+            <div class="link-row"><a href="https://marcushutchins.com/blog/" target="_blank">Marcus Hutchins (Wannacry hacker)</a></div>
+            <div class="link-row"><a href="https://mullvad.net/en/blog" target="_blank">Mullvad Blog</a></div>
+            <div class="link-row"><a href="https://restoreprivacy.com/news-reports/" target="_blank">RestorePrivacy News</a></div>
+            <div class="link-row"><a href="https://alternativeto.net/news/all/" target="_blank">AlternativeTo News</a></div>
+            <div class="link-row"><a href="https://news.itsfoss.com/" target="_blank">It's Foss News</a></div>
+            <div class="link-row"><a href="https://bitwarden.com/blog/" target="_blank">Bitwarden Blog</a></div>
+            <div class="link-row"><a href="https://cybernews.com/" target="_blank">Cybernews</a></div>
+            <div class="link-row"><a href="https://stallman.org/" target="_blank">Richard Stallman's Site</a></div>
           </div>
-        </details>
-
-        <details>
-          <summary>YouTube Channels</summary>
-          <div class="details-content">
-            <p><strong>Tech Videos (Mainly Entertainment)</strong></p>
-            <ol style="margin-bottom: 1.5rem;">
-              <li><a href="https://www.youtube.com/channel/UCi7wDE2ZTiR5QYYrUY5WhtA">CarterPcs</a></li>
-              <li><a href="https://www.youtube.com/@LinusTechTips/videos">Linus Tech Tips</a> / <a href="https://www.youtube.com/@LMGClips">LMG Clips</a></li>
-            </ol>
-            
-            <p><strong>Privacy, Internet Safety, & Tech News</strong></p>
-            <ol style="margin-bottom: 1.5rem;">
-              <li><a href="https://www.youtube.com/@techlore">Techlore</a></li>
-              <li><a href="https://www.instagram.com/0day/">0day</a> (Ryan Montgomery)</li>
-              <li><a href="https://www.youtube.com/@EFForg/videos">EFF</a> (Electronic Frontier Foundation)</li>
-              <li><a href="https://www.youtube.com/@SomeOrdinaryGamers">SomeOrdinaryGamers</a></li>
-              <li><a href="https://www.youtube.com/@MentalOutlaw/videos">Mental Outlaw</a></li>
-              <li><a href="https://www.youtube.com/@EricMurphyxyz">Eric Murphy</a></li>
-              <li><a href="https://www.youtube.com/@MalwareTechBlog/videos">Marcus Hutchins</a></li>
-            </ol>
-
-            <p><strong>Networking, Security, & Linux</strong></p>
-            <ol>
-              <li><a href="https://www.youtube.com/@davidbombal/videos">David Bombal</a></li>
-              <li><a href="https://www.youtube.com/@TechHut/videos">TechHut</a></li>
-              <li><a href="https://www.youtube.com/@NetworkChuck">NetworkChuck</a></li>
-              <li><a href="https://www.youtube.com/@ChrisTitusTech">Chris Titus Tech</a> / <a href="https://www.youtube.com/@TitusTechTalk">Titus Tech Talk</a></li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Movies</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.imdb.com/title/tt2679552/">I.T.</a> (2016)</li>
-              <li><a href="https://www.themoviedb.org/movie/413052-hacker">Hacker</a> (2016)</li>
-              <li><a href="https://www.themoviedb.org/movie/449811-hacker">Hacker</a> (2018)</li>
-              <li><a href="https://www.themoviedb.org/movie/302401-snowden">Snowden</a> (2016)</li>
-              <li><a href="https://www.themoviedb.org/movie/1642-the-net?language=en-US">The Net</a> (1995)</li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Shows</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.themoviedb.org/tv/62560-mr-robot">Mr. Robot</a></li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Documentaries</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://youtu.be/R8h-fPCvqAg">The Face of Anonymous</a></li>
-              <li><a href="https://www.youtube.com/watch?v=vveLaA-z3-o">Wannacry: The Marcus Hutchins Story</a></li>
-              <li><a href="https://www.youtube.com/watch?v=9g_sqKH2z4I">Edward Snowden</a></li>
-            </ol>
-          </div>
-        </details>
-
+        </div>
       </div>
-    </details>
 
-
-    <details>
-      <summary>Useful Sites</summary>
-      <div class="details-content">
-        
-        <details>
-          <summary>Check if Emails have been leaked</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://haveibeenpwned.com/">Haveibeenpwned</a></li>
-              <li><a href="https://pentester.com/">Pentester</a></li>
-            </ol>
+      <div class="card">
+        <div class="card-header">Tech YouTube (Entertainment)</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.youtube.com/channel/UCi7wDE2ZTiR5QYYrUY5WhtA" target="_blank">CarterPcs</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@LinusTechTips/videos" target="_blank">Linus Tech Tips</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@LMGClips" target="_blank">LMG Clips</a></div>
           </div>
-        </details>
-
-        <details>
-          <summary>Osint Sites (Open-Source Intelligence)</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://osint.industries/">Osint Industries</a></li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Network Scanning</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://wigle.net">Wigle</a></li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Other Useful Sites</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.passwordmonster.com/">Password Strength Meter</a></li>
-              <li><a href="https://www.ghostery.com/whotracksme/trackers">Ghostery WhoTracks.Me</a></li>
-            </ol>
-          </div>
-        </details>
-
+        </div>
       </div>
-    </details>
 
-
-    <details>
-      <summary>IT Resources</summary>
-      <div class="details-content">
-        
-        <details>
-          <summary>Applications</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.aida64.com/">Aida64</a> — Temp check (Windows alternative available)</li>
-              <li><a href="https://www.diskgenius.com/">DiskGenius</a> — Backup Files</li>
-              <li><a href="https://crystalmark.info/en/software/crystaldiskinfo/">Crystal Disk</a> — Disk speed check</li>
-              <li><a href="https://github.com/builtbybel/control-uwp">ControlUWP</a> — Control Panel alternative</li>
-              <li><a href="https://github.com/ChrisTitusTech/winutil">WinUtil</a> — Tool from Chris Titus to debloat and remove telemetry from Windows</li>
-              <li><a href="https://easydmarc.com/">EasyDmarc</a> — Checkup on Domain & Email Security</li>
-            </ol>
+      <div class="card">
+        <div class="card-header">Privacy & Security YouTube</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.youtube.com/@techlore" target="_blank">Techlore</a></div>
+            <div class="link-row"><a href="https://www.instagram.com/0day/" target="_blank">0day (Ryan Montgomery)</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@EFForg/videos" target="_blank">EFF (Electronic Frontier Foundation)</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@SomeOrdinaryGamers" target="_blank">SomeOrdinaryGamers</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@MentalOutlaw/videos" target="_blank">Mental Outlaw</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@EricMurphyxyz" target="_blank">Eric Murphy</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@MalwareTechBlog/videos" target="_blank">Marcus Hutchins</a></div>
           </div>
-        </details>
-
-        <details>
-          <summary>Certificates</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://w3.testout.com/courseware/pc-pro">Testout PC Pro</a></li>
-              <li><a href="https://www.comptia.org/certifications/a">CompTia A+</a></li>
-              <li><a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html">CCNA</a></li>
-              <li><a href="https://grow.google/certificates/it-support/">Google</a> (or view <a href="https://www.youtube.com/playlist?list=PLTZYG7bZ1u6o9sREwhYa0v1Ten-XMKXlL">Free Content without Cert</a>)</li>
-              <li><a href="https://dronetrust.com/faa-trust/">DroneTrust</a> (The Recreational UAS Safety Test)</li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Specific YouTube Videos & Playlists</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.youtube.com/playlist?list=PL8mG-RkN2uTyKyFTGHy05LylyN2Cz-Sa9">Linus Tech "The Last Guide You'll Ever Need"</a></li>
-              <li><a href="https://www.youtube.com/playlist?list=PLw6kwOJVj3MbMZ8B72ZgUryj8OSETC0ds">Free CCNA 200-301 Complete Practical Course v1.1</a></li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Websites</summary>
-          <div class="details-content">
-            <ol>
-              <li><a href="https://www.netacad.com/catalogs/learn?category=course">Cisco Education</a></li>
-            </ol>
-          </div>
-        </details>
-
+        </div>
       </div>
-    </details>
 
-    <hr>
+      <div class="card">
+        <div class="card-header">Networking & Linux YouTube</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.youtube.com/@davidbombal/videos" target="_blank">David Bombal</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@TechHut/videos" target="_blank">TechHut</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@NetworkChuck" target="_blank">NetworkChuck</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@ChrisTitusTech" target="_blank">Chris Titus Tech</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/@TitusTechTalk" target="_blank">Titus Tech Talk</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Movies & Shows</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.imdb.com/title/tt2679552/" target="_blank">I.T. (2016)</a></div>
+            <div class="link-row"><a href="https://www.themoviedb.org/movie/413052-hacker" target="_blank">Hacker (2016)</a></div>
+            <div class="link-row"><a href="https://www.themoviedb.org/movie/449811-hacker" target="_blank">Hacker (2018)</a></div>
+            <div class="link-row"><a href="https://www.themoviedb.org/movie/302401-snowden" target="_blank">Snowden (2016)</a></div>
+            <div class="link-row"><a href="https://www.themoviedb.org/movie/1642-the-net?language=en-US" target="_blank">The Net (1995)</a></div>
+            <hr>
+            <div class="link-row"><a href="https://www.themoviedb.org/tv/62560-mr-robot" target="_blank">Mr. Robot (TV Show)</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Documentaries</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://youtu.be/R8h-fPCvqAg" target="_blank">The Face of Anonymous</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/watch?v=vveLaA-z3-o" target="_blank">Wannacry: The Marcus Hutchins Story</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/watch?v=9g_sqKH2z4I" target="_blank">Edward Snowden</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- USEFUL SITES                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="useful-sites"><i class="fas fa-globe"></i> Useful Sites</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Data Breach Checkers</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://haveibeenpwned.com/" target="_blank">Have I Been Pwned</a></div>
+            <div class="link-row"><a href="https://pentester.com/" target="_blank">Pentester</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">OSINT (Open-Source Intelligence)</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://osint.industries/" target="_blank">Osint Industries</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Network Scanning</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://wigle.net" target="_blank">Wigle</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Other Useful Tools</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.passwordmonster.com/" target="_blank">Password Strength Meter</a></div>
+            <div class="link-row"><a href="https://www.ghostery.com/whotracksme/trackers" target="_blank">Ghostery WhoTracks.Me</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- IT RESOURCES                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <h2 class="section-title" id="it-resources"><i class="fas fa-server"></i> IT Resources</h2>
+    <div class="game-grid">
+
+      <div class="card">
+        <div class="card-header">Applications & Tools</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.aida64.com/" target="_blank">Aida64 (Temp check)</a></div>
+            <div class="link-row"><a href="https://www.diskgenius.com/" target="_blank">DiskGenius (Backup Files)</a></div>
+            <div class="link-row"><a href="https://crystalmark.info/en/software/crystaldiskinfo/" target="_blank">Crystal Disk (Speed check)</a></div>
+            <div class="link-row"><a href="https://github.com/builtbybel/control-uwp" target="_blank">ControlUWP (Control Panel alt)</a></div>
+            <div class="link-row"><a href="https://github.com/ChrisTitusTech/winutil" target="_blank">WinUtil (Windows debloat)</a></div>
+            <div class="link-row"><a href="https://easydmarc.com/" target="_blank">EasyDmarc (Domain check)</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Certificates & Education</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://w3.testout.com/courseware/pc-pro" target="_blank">Testout PC Pro</a></div>
+            <div class="link-row"><a href="https://www.comptia.org/certifications/a" target="_blank">CompTia A+</a></div>
+            <div class="link-row"><a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html" target="_blank">CCNA</a></div>
+            <div class="link-row"><a href="https://grow.google/certificates/it-support/" target="_blank">Google IT Support</a></div>
+            <div class="link-row"><a href="https://dronetrust.com/faa-trust/" target="_blank">DroneTrust (FAA Test)</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Specific YouTube Videos</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PL8mG-RkN2uTyKyFTGHy05LylyN2Cz-Sa9" target="_blank">Linus Tech "The Last Guide You'll Ever Need"</a></div>
+            <div class="link-row"><a href="https://www.youtube.com/playlist?list=PLw6kwOJVj3MbMZ8B72ZgUryj8OSETC0ds" target="_blank">Free CCNA 200-301 Complete Practical Course</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Learning Websites</div>
+        <div class="card-body">
+          <div class="link-list">
+            <div class="link-row"><a href="https://www.netacad.com/catalogs/learn?category=course" target="_blank">Cisco Education (NetAcad)</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
   </main>
+
   <script>
-    // Toggle main mobile menu (hamburger icon)
+    // Mobile Nav Toggles
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.right-nav .menu');
+    if(menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
 
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
-
-    // Mobile dropdown toggle script
     const dropdowns = document.querySelectorAll('.right-nav .dropdown > a');
-    
     dropdowns.forEach(dropdown => {
       dropdown.addEventListener('click', (e) => {
-        // Only run this JS handling if we are on a mobile screen width
         if (window.innerWidth <= 768) {
           e.preventDefault();
           const subMenu = dropdown.nextElementSibling;
           if (subMenu) {
             subMenu.classList.toggle('mobile-open');
           }
+        }
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          const yOffset = -130; // offset for sticky nav + main nav
+          const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({top: y, behavior: 'smooth'});
+
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
         }
       });
     });

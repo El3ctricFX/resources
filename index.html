@@ -1,28 +1,301 @@
-<!-- index.html (updated navigation) -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resources</title>
+  <title>Resources — A curated tech & production hub</title>
   <link rel="stylesheet" href="css/main.css">
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5402/5402751.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Elegant Fonts for the Landing Page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Open Graph / Social Media Embed Tags -->
+  <meta property="og:title" content="Resources — A curated tech & production hub" />
+  <meta property="og:description" content="Free scripts, configuration files, videography tools, sound design, coding resources, privacy guides, and more. Built for creators and tinkerers." />
+  <meta property="og:image" content="https://resourcess.pages.dev/Assets/main.png" />
+  <meta property="og:url" content="https://resourcess.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Resources" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resources — Free tools & guides" />
+  <meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
+  <meta name="twitter:image" content="https://resourcess.pages.dev/Assets/main.png" />
+
+  <style>
+    /* ─── Page Override ─────────────────────────────────────────────────── */
+    body {
+      background-color: #fafafa;
+    }
+
+    .main-content {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important; /* Centers vertically on large screens */
+      min-height: calc(100vh - 60px) !important;
+      padding: 40px 20px !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+
+    /* ─── Hero Section ──────────────────────────────────────────────────── */
+    .hero {
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    /* Subtle dot pattern background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150%; height: 150%;
+      background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #555;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ─── Main Navigation Grid ──────────────────────────────────────────── */
+    .portal-container {
+      width: 100%;
+      max-width: 1100px;
+      margin-bottom: 50px;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portal-card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 12px;
+      padding: 30px;
+      text-decoration: none;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; /* Ensures text stays left-aligned */
+      text-align: left;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+      border-color: #ccc;
+    }
+
+    .portal-icon {
+      width: 48px;
+      height: 48px;
+      background: #f4f4f4;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #111;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .portal-card:hover .portal-icon {
+      background: #111;
+      color: #fff;
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .portal-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .portal-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .portal-link {
+      margin-top: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0066cc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .portal-link i {
+      transition: transform 0.2s ease;
+    }
+    .portal-card:hover .portal-link i {
+      transform: translateX(4px);
+    }
+
+    /* ─── Footer / Connect Area ─────────────────────────────────────────── */
+    .footer-section {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .connect-box {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 12px;
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .connect-text h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 4px;
+    }
+    .connect-text p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+    .social-icons a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+    .social-icons a:hover {
+      background: #111;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    .social-icons .x-icon {
+      font-weight: bold;
+      font-family: sans-serif;
+    }
+
+    /* ─── Responsive Adjustments ────────────────────────────────────────── */
+
+    /* 1. Tablet / Half Screen (Stack cards, center footer) */
+    @media (max-width: 950px) {
+      .main-content {
+        justify-content: flex-start !important; /* Let it scroll naturally if it overflows */
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+      }
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .portal-container {
+        max-width: 600px;
+      }
+      .hero {
+        margin-bottom: 40px;
+      }
+
+      /* Center the footer contents on tablet/half-screen */
+      .connect-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+      }
+      .social-icons {
+        justify-content: center;
+        width: 100%;
+        margin-top: 10px;
+      }
+    }
+
+    /* 2. Laptop screens (Keep horizontal, tighten spaces to avoid scrolling) */
+    @media (max-height: 800px) and (min-width: 951px) {
+      .main-content {
+        padding: 20px !important;
+      }
+      .hero {
+        margin-bottom: 30px;
+      }
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      .portal-container {
+        margin-bottom: 30px;
+      }
+      .portal-card {
+        padding: 20px;
+      }
+      .portal-icon {
+        margin-bottom: 12px;
+      }
+      .portal-link {
+        margin-top: 12px;
+      }
+    }
+
+    /* 3. Small Mobile */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 3rem; }
+      .hero-subtitle { font-size: 1rem; }
+    }
+  </style>
 </head>
-
-<!-- Open Graph / Social Media Embed Tags -->
-<meta property="og:title" content="Resources — A curated tech & production hub" />
-<meta property="og:description" content="Free scripts, configuration files, videography tools, sound design, coding resources, privacy guides, and more. Built for creators and tinkerers." />
-<meta property="og:image" content="https://resourcess.pages.dev/Assets/main.png" />
-<meta property="og:url" content="https://resourcess.pages.dev/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Resources" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Resources — Free tools & guides" />
-<meta name="twitter:description" content="Scripts, configs, videography, sound, coding, privacy apps, and more." />
-<meta name="twitter:image" content="https://resourcess.pages.dev/Assets/main.png" />
 
 <body>
   <nav class="nav">
@@ -70,7 +343,6 @@
           </ul>
         </li>
 
-        <!-- BLOG DROPDOWN REPLACED WITH SINGLE LINK -->
         <li><a href="Pages/blog/blog.html"><i class="fa-solid fa-rss"></i> Blog</a></li>
 
         <li><a href="https://worship.pages.dev/" class="jesus"><i class="fa-solid fa-cross"></i> Jesus <i class="fa-solid fa-cross"></i></a></li>
@@ -78,44 +350,76 @@
     </div>
   </nav>
 
+  <!-- Main Content Wrapper -->
   <main class="main-content">
-    <div class="welcome-section">
-      <h1>Welcome to Resources</h1>
-      <p>A curated collection of configuration files, scripts, and educational resources for developers, creators, and enthusiasts. Everything here is free to use and open for collaboration.</p>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <h1 class="hero-title">Your Digital<br><em>Resource Hub.</em></h1>
+      <p class="hero-subtitle">A curated collection of configuration files, production tools, scripts, and educational resources for creators, developers, and tinkerers. Everything is free to use and open for collaboration.</p>
+    </header>
+
+    <!-- Portal Navigation Grid -->
+    <div class="portal-container">
+      <div class="portal-grid">
+
+        <!-- Production Card -->
+        <a href="./Pages/Production/videography.html" class="portal-card">
+          <div class="portal-icon"><i class="fas fa-video"></i></div>
+          <h2 class="portal-title">Production</h2>
+          <p class="portal-desc">Dive into resources for Videography, Sound Design, Graphics, 3D modeling, and Coding. Clips, tools, and tutorials for your next project.</p>
+          <div class="portal-link">Explore Production <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Techy Stuff Card -->
+        <a href="./Pages/Tech stuff/privateapps.html" class="portal-card">
+          <div class="portal-icon"><i class="fas fa-shield-alt"></i></div>
+          <h2 class="portal-title">Techy Stuff</h2>
+          <p class="portal-desc">Take back your data with private apps, or browse a massive list of useful IT resources, OSINT tools, and educational tech sites.</p>
+          <div class="portal-link">Explore Techy Stuff <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Blog Card -->
+        <a href="./Pages/blog/blog.html" class="portal-card">
+          <div class="portal-icon"><i class="fas fa-pen-nib"></i></div>
+          <h2 class="portal-title">The Blog</h2>
+          <p class="portal-desc">Thoughts, guides, and notes on technology, faith, and the behind-the-scenes of how this website is built and maintained.</p>
+          <div class="portal-link">Read the Blog <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+      </div>
     </div>
 
-    <div class="social-links">
-      <a href="https://github.com/El3ctricFX" target="_blank" class="social-link">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-      <a href="https://x.com/Electric_VFX" target="_blank" class="social-link">
-        <span class="x-icon">𝕏</span> X
-      </a>
-      <a href="https://www.youtube.com/@ElectricFX" target="_blank" class="social-link">
-        <i class="fab fa-youtube"></i> YouTube
-      </a>
-      <a href="https://discord.gg/3PdQtSQ2xv" target="_blank" class="social-link">
-        <i class="fab fa-discord"></i> Discord
-      </a>
-    </div>
+    <!-- Footer / Connect Area -->
+    <footer class="footer-section">
+      <div class="connect-box">
+        <div class="connect-text">
+          <h3>Connect & Contribute</h3>
+          <p>This project is open source. Feel free to suggest resources or submit improvements.</p>
+        </div>
 
-    <div class="contribution-section">
-      <h3>Want to contribute?</h3>
-      <p>This website is open to contributions! Feel free to suggest resources, report issues, or submit improvements to make this collection better for everyone.</p>
-      <a href="https://github.com/El3ctricFX/resources" target="_blank" class="contribute-btn">
-        <i class="fab fa-github"></i> Contribute on GitHub
-      </a>
-    </div>
+        <div class="social-icons">
+          <a href="https://github.com/El3ctricFX/resources" target="_blank" title="Contribute on GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://github.com/El3ctricFX" target="_blank" title="My GitHub Profile"><i class="fas fa-code-branch"></i></a>
+          <a href="https://x.com/Electric_VFX" target="_blank" title="X (Twitter)"><span class="x-icon">𝕏</span></a>
+          <a href="https://www.youtube.com/@ElectricFX" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://discord.gg/3PdQtSQ2xv" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </footer>
+
   </main>
 
   <script>
+    // Mobile Nav Toggles
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.right-nav .menu');
-
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('active');
-    });
+    if(menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
 
     const dropdowns = document.querySelectorAll('.right-nav .dropdown > a');
     dropdowns.forEach(dropdown => {
@@ -131,5 +435,4 @@
     });
   </script>
 </body>
-
 </html>
